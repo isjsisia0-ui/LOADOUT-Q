@@ -1,0 +1,30 @@
+<resources>
+    <string name="app_name">LoadoutIQ</string>
+    <string name="app_tagline">Universal Tactical Optimizer</string>
+    <string name="status_offline_engine">100% Offline Core Ready</string>
+    <string name="select_game_title">Select Active Title</string>
+    <string name="select_game_subtitle">Pick a game to launch its independent 4-pillar diagnostic suite.</string>
+    <string name="dashboard_pillars_title">4-Pillar Optimization Suite</string>
+    <string name="dashboard_pillars_subtitle">Each module calibrates independently — run any pillar in any order.</string>
+    <string name="quiz_step_format">STEP %1$02d / %2$02d</string>
+    <string name="quiz_back_label">Previous</string>
+    <string name="quiz_next_label">Next</string>
+    <string name="quiz_finish_label">Compute Optimal Setup</string>
+    <string name="result_top_match">TOP TACTICAL MATCH</string>
+    <string name="result_why_this_works">Why This Works</string>
+    <string name="result_copy_share_code">Copy Share Code</string>
+    <string name="result_copy_full_settings">Copy Full Settings</string>
+    <string name="result_copied_toast">Copied to clipboard</string>
+    <string name="result_retake_quiz">Recalibrate Pillar</string>
+    <string name="result_runner_ups">Alternative Presets</string>
+    <string name="ai_coach_title">Ask AI Tactical Coach</string>
+    <string name="ai_coach_online_badge">Online • Gemini Coach</string>
+    <string name="ai_coach_offline_badge">Offline mode — AI Coach available when connected</string>
+    <string name="ai_coach_input_hint">Ask about counters, maps, or fine-tuning…</string>
+    <string name="ai_coach_send">Ask Coach</string>
+    <string name="ai_coach_streaming">Analyzing tactical telemetry…</string>
+    <string name="cd_back">Navigate back</string>
+    <string name="cd_copy_code">Copy share code to clipboard</string>
+    <string name="cd_game_banner">Game artwork banner</string>
+    <string name="cd_send_coach">Send question to AI Tactical Coach</string>
+</resources>

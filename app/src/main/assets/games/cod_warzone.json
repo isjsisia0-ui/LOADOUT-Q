@@ -1,0 +1,440 @@
+{
+  "id": "cod_warzone",
+  "name": "Call of Duty: Warzone",
+  "shortName": "Warzone",
+  "genre": "Battle Royale / Resurgence",
+  "platform": "Cross-Platform / Mobile",
+  "tagline": "Resurgence & Urzikstan meta builds, Dynamic curves & visibility tuning",
+  "bannerKey": "warzone",
+  "datasetTier": "Tactical BR Dataset",
+  "accentHex": "#38BDF8",
+  "pillars": [
+    {
+      "type": "weapon",
+      "title": "Weapon Optimization",
+      "subtitle": "Resurgence CQC SMGs, zero-kick long-range ARs & perk packages",
+      "focusTag": "META LOADOUT",
+      "dimensions": ["Aggression", "Range Control", "Mobility", "Precision"],
+      "dimensionWeights": [1.2, 1.2, 1.0, 1.1],
+      "coachQuickPrompts": [
+        "Best secondary weapon pairing with this primary on Rebirth Island?",
+        "Should I run High Alert or Tempered in the Perk 3 slot?",
+        "How do I minimize visual recoil smoke on full-auto beams?"
+      ],
+      "questions": [
+        {
+          "id": "wz_w_q1",
+          "prompt": "Which Warzone playlist do you grind most?",
+          "contextHint": "Shifts optimal TTK range between Rebirth CQC and Urzikstan open lanes.",
+          "options": [
+            { "id": "a", "label": "Rebirth Resurgence Hyper-Push", "detail": "Non-stop close-quarters stair fights and roof drops", "weights": [0.96, 0.22, 0.96, 0.44] },
+            { "id": "b", "label": "Sniper-Support Flex", "detail": "Fast-handling AR/SMG hybrid for 5–45m duels", "weights": [0.74, 0.62, 0.78, 0.68] },
+            { "id": "c", "label": "Big Map Primary AR Beam", "detail": "Breaking plates cleanly across 50–100m rotations", "weights": [0.38, 0.92, 0.40, 0.88] },
+            { "id": "d", "label": "One-Shot Headshot Sniper", "detail": "High bullet velocity rooftop picks on Urzikstan", "weights": [0.22, 0.98, 0.32, 0.98] }
+          ]
+        },
+        {
+          "id": "wz_w_q2",
+          "prompt": "How do you prioritize gun handling vs. recoil flatness?",
+          "contextHint": "Balances Firing Aim Stability, Gun Kick Control, and Sprint-to-Fire.",
+          "options": [
+            { "id": "a", "label": "Max Movement & Strafe Speed", "detail": "Out-strafing aim assist inside buildings", "weights": [0.95, 0.24, 0.96, 0.42] },
+            { "id": "b", "label": "Snappy ADS with Clean Iron Sights", "detail": "Quick transitions without giving up mid-range control", "weights": [0.72, 0.65, 0.76, 0.70] },
+            { "id": "c", "label": "Zero Gun Kick + High Velocity", "detail": "Pinpoint 60-round beam that melts plated trios", "weights": [0.36, 0.94, 0.38, 0.90] },
+            { "id": "d", "label": "Max Bullet Velocity (1100+ m/s)", "detail": "Hitscan-like sniping with minimal lead distance", "weights": [0.24, 0.98, 0.30, 0.98] }
+          ]
+        },
+        {
+          "id": "wz_w_q3",
+          "prompt": "What magazine & stealth profile fits your squad?",
+          "contextHint": "Matches suppressor radar invisibility and multi-kill mag depth.",
+          "options": [
+            { "id": "a", "label": "Fast 40–50 Round Close Shredder", "detail": "Reload speed + aggressive flank stealth", "weights": [0.94, 0.25, 0.92, 0.45] },
+            { "id": "b", "label": "Suppressed Versatile 45-Round", "detail": "Off-radar flex power for solo/duo clutches", "weights": [0.72, 0.66, 0.74, 0.72] },
+            { "id": "c", "label": "60-Round Compensated Laser", "detail": "Wipe full Quad squads in open ground", "weights": [0.40, 0.92, 0.42, 0.88] },
+            { "id": "d", "label": "Suppressed High-Grain Sniper", "detail": "Silent long-range knocks with clean follow-up bolt", "weights": [0.24, 0.98, 0.34, 0.98] }
+          ]
+        },
+        {
+          "id": "wz_w_q4",
+          "prompt": "Which tactical pace wins you the most games?",
+          "contextHint": "Aligns perk package (Mountaineer, Double Time, Quick Fix, High Alert).",
+          "options": [
+            { "id": "a", "label": "Relentless Bounty Hunting", "detail": "Push every UAV ping with Stim + Throwing Knife", "weights": [0.96, 0.24, 0.95, 0.44] },
+            { "id": "b", "label": "Aggressive Rotation Flex", "detail": "Smoke crosses + rapid mid-close wipes", "weights": [0.74, 0.64, 0.76, 0.70] },
+            { "id": "c", "label": "Power Position Gatekeeper", "detail": "Hold zone edge and beam squads forced to run", "weights": [0.36, 0.92, 0.40, 0.88] },
+            { "id": "d", "label": "High-Ground Overwatch", "detail": "Third-party knockdowns across entire POIs", "weights": [0.24, 0.98, 0.32, 0.98] }
+          ]
+        }
+      ],
+      "presets": [
+        {
+          "id": "wz_w_smg_resurgence",
+          "name": "Superi 46 — Resurgence Speed Demon",
+          "roleTag": "CQC MOBILITY SMG",
+          "summary": "Hyper-agile close-quarters SMG built for insane strafe velocity, clean iron sights, and instant Rebirth squad wipes.",
+          "weights": [0.96, 0.24, 0.96, 0.44],
+          "whyThisWorks": "Stacking Rescue-9 Stock and Bore 99 Short Barrel elevates ADS movement speed so drastically that enemies struggle to track your slide-cancels, while ZEHMN35 Compensated Flash Hider deletes horizontal rattle.",
+          "proTip": "Pair with Smoke Grenades + Throwing Knife for instant finishes and safe re-plating inside tight stairwells.",
+          "shareCodeLabel": "Warzone Build Summary Code",
+          "shareCode": "WZ-META-SUPERI46-ZEHMN-RESCUE9-40RND",
+          "settings": [
+            { "category": "Weapon", "label": "Primary", "value": "Superi 46 (SMG)" },
+            { "category": "Muzzle", "label": "Control & Radar", "value": "ZEHMN35 Compensated Flash Hider" },
+            { "category": "Barrel", "label": "Mobility", "value": "Zulu Op3 Light Barrel" },
+            { "category": "Underbarrel", "label": "Handling", "value": "DR-6 Handstop" },
+            { "category": "Stock", "label": "Strafe Speed", "value": "Rescue-9 Stock" },
+            { "category": "Magazine", "label": "Capacity", "value": "40 Round Mag" },
+            { "category": "Perks", "label": "Package", "value": "Double Time • Mountaineer • Quick Fix • Flex" }
+          ]
+        },
+        {
+          "id": "wz_w_ar_beam",
+          "name": "STG44 / MCW — Zero-Kick Long Beam",
+          "roleTag": "MAIN AR ANCHOR",
+          "summary": "Laser-flat 50-round primary AR combining Quartermaster Suppressor with Paracord stability for 80m+ beams.",
+          "weights": [0.40, 0.92, 0.42, 0.89],
+          "whyThisWorks": "Quartermaster Suppressor simultaneously hides you from enemy radar and dramatically cuts both gun kick and horizontal recoil—leaving a super clean JAK Glassless sight picture across long lanes.",
+          "proTip": "Always pair a long-range primary AR with Smoke Grenades so you can safely cross open Urzikstan streets.",
+          "shareCodeLabel": "Warzone Build Summary Code",
+          "shareCode": "WZ-META-STG44-QTRSUPP-GLASSLESS-50DRUM",
+          "settings": [
+            { "category": "Weapon", "label": "Primary", "value": "STG44 (Assault Rifle)" },
+            { "category": "Muzzle", "label": "Stealth & Recoil", "value": "Quartermaster Suppressor" },
+            { "category": "Barrel", "label": "Velocity & Range", "value": "Heinrichter C70 Long Barrel" },
+            { "category": "Underbarrel", "label": "Stability", "value": "Paracord Grip" },
+            { "category": "Optic", "label": "Zero Visual Shake", "value": "JAK Glassless Optic" },
+            { "category": "Magazine", "label": "Squad Sustain", "value": "50 Round Drum" },
+            { "category": "Perks", "label": "Package", "value": "Sleight of Hand • Mountaineer • Tempered • High Alert" }
+          ]
+        },
+        {
+          "id": "wz_w_sniper_kar",
+          "name": "KAR98K / KATT-AMR — Overwatch One-Shot",
+          "roleTag": "PRECISION SNIPER",
+          "summary": "High-velocity marksman/sniper build engineered for snappy ADS, clean sightlines, and decisive headshots.",
+          "weights": [0.24, 0.98, 0.34, 0.98],
+          "whyThisWorks": "Maximizing bullet velocity with Sonic Suppressor + High Grain rounds cuts target lead in half, turning mid-to-long range moving headshots into consistent one-shot downs.",
+          "proTip": "Re-chamber behind cover immediately after firing—never stay scoped in after taking your first shot.",
+          "shareCodeLabel": "Warzone Build Summary Code",
+          "shareCode": "WZ-META-KAR98K-SONIC-HIGHGRAIN-SPX80",
+          "settings": [
+            { "category": "Weapon", "label": "Primary", "value": "Kar98k (Marksman / Sniper)" },
+            { "category": "Muzzle", "label": "Velocity & Stealth", "value": "Sonic Suppressor L" },
+            { "category": "Barrel", "label": "Range", "value": "Prazisionsgewehr 762 Long Barrel" },
+            { "category": "Ammunition", "label": "Velocity", "value": "7.92 High Grain Rounds" },
+            { "category": "Optic", "label": "Scope", "value": "Range Caller v3.4 Optic" },
+            { "category": "Sling/Laser", "label": "Handling", "value": "Recon Sling" }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "hud",
+      "title": "HUD Optimization",
+      "subtitle": "Slide/plate automation, minimap square framing & ergonomic HUD layouts",
+      "focusTag": "TACTICAL UI",
+      "dimensions": ["Input Complexity", "Movement Fluidity", "Screen Clarity", "Rapid Plate/ADS"],
+      "dimensionWeights": [1.2, 1.2, 1.0, 1.1],
+      "coachQuickPrompts": [
+        "Should I use Apply All Plates or Apply One at a time?",
+        "Square Minimap vs Round Minimap — how much extra area do I gain?",
+        "Best Tactical Sprint Assist setup for smoother slide cancels?"
+      ],
+      "questions": [
+        {
+          "id": "wz_h_q1",
+          "prompt": "What input layout are you optimizing?",
+          "contextHint": "Tailors movement ergonomics, plating access, and button mapping.",
+          "options": [
+            { "id": "a", "label": "2-Thumb / Standard Grip", "detail": "Auto-Tac Sprint + streamlined one-tap movement", "weights": [0.20, 0.34, 0.88, 0.32] },
+            { "id": "b", "label": "Hybrid 3-Finger / Bumper Jumper", "detail": "Jump/Slide reachable without leaving aim stick/thumb", "weights": [0.58, 0.68, 0.76, 0.68] },
+            { "id": "c", "label": "4-Finger Claw / Paddles", "detail": "Zero thumb lift for slide-cancel, jump, and instant plating", "weights": [0.88, 0.94, 0.68, 0.94] },
+            { "id": "d", "label": "Pro Ultra-Minimal Competitive HUD", "detail": "Tightened HUD bounds + ghost opacity + instant interact", "weights": [0.96, 0.96, 0.86, 0.96] }
+          ]
+        },
+        {
+          "id": "wz_h_q2",
+          "prompt": "How do you trigger Slide-Cancel & Armor Plating?",
+          "contextHint": "Configures Slide Only vs Tap-to-Slide and Apply All Armor.",
+          "options": [
+            { "id": "a", "label": "Tap to Slide + Apply All Plates", "detail": "Effortless armor refill while sprinting to cover", "weights": [0.28, 0.45, 0.84, 0.50] },
+            { "id": "b", "label": "Slide Only (Zero Dive Delay)", "detail": "Instant slide response with zero dive input lag", "weights": [0.74, 0.86, 0.72, 0.84] },
+            { "id": "c", "label": "Auto-Tac Sprint + Slide Only", "detail": "Relentless Resurgence camera breaking and rapid plates", "weights": [0.90, 0.96, 0.66, 0.94] },
+            { "id": "d", "label": "Hybrid Dive + Pro Plate Cancel", "detail": "Full movement toolkit with instant weapon-swap cancel", "weights": [0.96, 0.98, 0.74, 0.96] }
+          ]
+        },
+        {
+          "id": "wz_h_q3",
+          "prompt": "How do you manage looting & tactical pings mid-fight?",
+          "contextHint": "Sets Prioritize Interact and fast ping placement.",
+          "options": [
+            { "id": "a", "label": "Tap to Reload, Hold to Loot", "detail": "Safe default preventing accidental weapon swaps", "weights": [0.22, 0.30, 0.86, 0.32] },
+            { "id": "b", "label": "Prioritize Interact (1-Tap Loot)", "detail": "Grab plates/ammo mid-sprint without slowing down", "weights": [0.78, 0.88, 0.74, 0.86] },
+            { "id": "c", "label": "Prioritize Interact + Live Ping Index", "detail": "Tag enemies instantly while firing", "weights": [0.92, 0.94, 0.72, 0.95] },
+            { "id": "d", "label": "Clean Visual Center + Tight Bounds", "detail": "Pull minimap inward for instant peripheral glances", "weights": [0.82, 0.84, 0.94, 0.88] }
+          ]
+        },
+        {
+          "id": "wz_h_q4",
+          "prompt": "How strict are you about minimap & radar awareness?",
+          "contextHint": "Sets Square Minimap, Rotation ON, and HUD Safe Area inward pull.",
+          "options": [
+            { "id": "a", "label": "Default Edges (Max Screen Center)", "detail": "Keep elements out at screen corners", "weights": [0.30, 0.38, 0.92, 0.38] },
+            { "id": "b", "label": "Square Minimap + Tightened Bounds", "detail": "27% more map area pulled closer to central vision", "weights": [0.74, 0.80, 0.84, 0.82] },
+            { "id": "c", "label": "Competitive Radar + High Contrast", "detail": "Square map + red enemy pings + killfeed high clarity", "weights": [0.88, 0.90, 0.76, 0.90] },
+            { "id": "d", "label": "Pro Tournament Minimalist HUD", "detail": "Zero tutorial popups, tight bounds, ghost opacity", "weights": [0.95, 0.94, 0.88, 0.95] }
+          ]
+        }
+      ],
+      "presets": [
+        {
+          "id": "wz_h_tactical_clean",
+          "name": "Tactical Clean-Sight HUD",
+          "roleTag": "BALANCED BR HUD",
+          "summary": "Square Minimap, Auto-Tac Sprint, and Apply All Plates for smooth, low-stress Battle Royale rotations.",
+          "weights": [0.34, 0.48, 0.88, 0.48],
+          "whyThisWorks": "Switching from Round to Square Minimap immediately reveals 27% more UAV/red-dot coverage, while Apply All Plates lets you focus on movement instead of holding the plate button.",
+          "proTip": "Enable 'Parachute Auto-Deploy: OFF' once comfortable so you land first on high-tier loot roofs.",
+          "shareCodeLabel": "Warzone HUD Profile Code",
+          "shareCode": "WZ-HUD-SQUARE-AUTOTAC-APPLYALL-CLEAN",
+          "settings": [
+            { "category": "Minimap", "label": "Shape & Rotation", "value": "Square • Rotation ON" },
+            { "category": "Movement", "label": "Sprint Assist", "value": "Automatic Tactical Sprint" },
+            { "category": "Armor", "label": "Plate Behavior", "value": "Apply All" },
+            { "category": "Looting", "label": "Interact", "value": "Prioritize Interact" },
+            { "category": "HUD", "label": "Center Dot", "value": "ON (Larger Static Dot for Centering)" }
+          ]
+        },
+        {
+          "id": "wz_h_resurgence_pro",
+          "name": "Resurgence Pro Movement HUD",
+          "roleTag": "COMPETITIVE MOVEMENT",
+          "summary": "Zero-delay Slide Only, tightened HUD Safe Area, and claw/paddle-ready rapid ping & plate cancel.",
+          "weights": [0.90, 0.95, 0.76, 0.94],
+          "whyThisWorks": "Setting Slide/Dive to 'Slide Only' removes the 120ms input buffer waiting to see if you want to dive—making slide-cancels instantaneous. Pulling HUD bounds inward lets you check the square radar without moving your eyes off crosshair.",
+          "proTip": "Turn 'Static Center Dot' ON to pre-center doors and head-glitches before rounding every corner.",
+          "shareCodeLabel": "Warzone HUD Profile Code",
+          "shareCode": "WZ-HUD-SLIDEONLY-TIGHTBOUNDS-PROCLAW",
+          "settings": [
+            { "category": "Movement", "label": "Slide / Dive", "value": "Slide Only (Zero Input Buffer)" },
+            { "category": "Sprint", "label": "Sprint Assist", "value": "Auto Tac Sprint (0ms Delay)" },
+            { "category": "Minimap", "label": "Shape & Bounds", "value": "Square • Horizontal/Vertical Bounds 85%" },
+            { "category": "Armor", "label": "Plating", "value": "Apply All (Cancel via ADS/Fire)" },
+            { "category": "Looting", "label": "Interact", "value": "Prioritize Interact + Auto-Mantle OFF" }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "sensitivity",
+      "title": "Accuracy & Sensitivity",
+      "subtitle": "Dynamic response curve, ADS multipliers & rotational tracking tuning",
+      "focusTag": "AIM RESPONSE",
+      "dimensions": ["Flick Speed", "Tracking Stability", "Curve Responsiveness", "Close-Range Snap"],
+      "dimensionWeights": [1.1, 1.3, 1.1, 1.1],
+      "coachQuickPrompts": [
+        "Why do most Warzone pros prefer Dynamic over Linear response curve?",
+        "What ADS multiplier (0.75 vs 0.85) stops micro-overshooting?",
+        "How do I practice centering & rotational tracking in warm-up?"
+      ],
+      "questions": [
+        {
+          "id": "wz_s_q1",
+          "prompt": "What aim feel do you perform best with?",
+          "contextHint": "Selects Dynamic S-curve vs. Linear raw response vs. Standard stability.",
+          "options": [
+            { "id": "a", "label": "Dynamic S-Curve (Pro Standard)", "detail": "Snappy initial turn that smooths out mid-track", "weights": [0.76, 0.88, 0.86, 0.78] },
+            { "id": "b", "label": "Calm Low-Sens Long-Range Beam", "detail": "Rock-steady horizontal tracking at 60–100m", "weights": [0.38, 0.96, 0.45, 0.42] },
+            { "id": "c", "label": "High-Speed Resurgence Flick", "detail": "Blazing 180° turns inside tight Rebirth halls", "weights": [0.95, 0.56, 0.94, 0.96] },
+            { "id": "d", "label": "Raw Linear Muscle Memory", "detail": "Direct 1:1 input without curve damping", "weights": [0.84, 0.74, 0.92, 0.85] }
+          ]
+        },
+        {
+          "id": "wz_s_q2",
+          "prompt": "Where do you miss most shots?",
+          "contextHint": "Calibrates ADS Sensitivity Multiplier and Transition Timing.",
+          "options": [
+            { "id": "a", "label": "Swinging past targets while ADS", "detail": "Drop Low-Zoom ADS multiplier to 0.75–0.80", "weights": [0.42, 0.95, 0.58, 0.45] },
+            { "id": "b", "label": "Too slow tracking slide-cancelers", "detail": "Increase base sensitivity + Instant ADS transition", "weights": [0.92, 0.60, 0.90, 0.95] },
+            { "id": "c", "label": "Sniper micro-corrections feel twitchy", "detail": "Custom high-zoom multiplier around 0.85", "weights": [0.55, 0.90, 0.65, 0.56] },
+            { "id": "d", "label": "Balanced — want crisp all-range feel", "detail": "Standard 6–6 / 7–7 Dynamic competitive tune", "weights": [0.74, 0.88, 0.82, 0.76] }
+          ]
+        },
+        {
+          "id": "wz_s_q3",
+          "prompt": "How do you transition from hipfire into ADS?",
+          "contextHint": "Selects Instant vs. Gradual ADS Transition Timing.",
+          "options": [
+            { "id": "a", "label": "Instant Snap into ADS Speed", "detail": "Immediate precision slowdown the moment ADS begins", "weights": [0.78, 0.88, 0.86, 0.82] },
+            { "id": "b", "label": "Gradual Smooth Ramp", "detail": "Natural deceleration while bringing optic up", "weights": [0.54, 0.86, 0.60, 0.56] },
+            { "id": "c", "label": "Fast Hipfire + Instant Lock", "detail": "High turn speed outside ADS, sticky beam inside", "weights": [0.92, 0.72, 0.90, 0.94] },
+            { "id": "d", "label": "Slow Controlled Pre-Aim", "detail": "Steady angles and long-range beam discipline", "weights": [0.36, 0.96, 0.44, 0.38] }
+          ]
+        },
+        {
+          "id": "wz_s_q4",
+          "prompt": "What is your FOV preference?",
+          "contextHint": "Affected ADS FOV reduces visual recoil substantially.",
+          "options": [
+            { "id": "a", "label": "105–110 FOV (Balanced Target Size)", "detail": "Larger targets with low visual recoil", "weights": [0.58, 0.90, 0.68, 0.60] },
+            { "id": "b", "label": "115–120 FOV Affected (Pro Meta)", "detail": "Maximum peripheral vision & minimal visual bounce", "weights": [0.84, 0.84, 0.88, 0.86] },
+            { "id": "c", "label": "95–100 FOV (Big Long-Range Targets)", "detail": "Easier distant headshots on mobile/small screens", "weights": [0.38, 0.96, 0.46, 0.40] },
+            { "id": "d", "label": "120 FOV Hyper-CQC", "detail": "Maximum camera awareness inside Rebirth buildings", "weights": [0.95, 0.62, 0.94, 0.96] }
+          ]
+        }
+      ],
+      "presets": [
+        {
+          "id": "wz_s_dynamic_pro",
+          "name": "Dynamic 7-7 / 0.80x Competitive",
+          "roleTag": "PRO ALL-AROUND",
+          "summary": "Warzone's gold-standard Dynamic curve balancing snappy close turns with sticky 0.80x ADS tracking.",
+          "weights": [0.76, 0.88, 0.85, 0.78],
+          "whyThisWorks": "Dynamic's reverse S-curve gives crisp initial responsiveness for centering while softening mid-stick/swipe speed so you stay locked onto sprinting opponents at 40m.",
+          "proTip": "Always pair Dynamic with 'ADS Field of View: Affected' so your gun visually bounces less during sustained sprays.",
+          "shareCodeLabel": "Warzone Aim Config Code",
+          "shareCode": "WZ-SENS-DYNAMIC-7H7V-ADS080-INSTANT",
+          "settings": [
+            { "category": "Curve", "label": "Aim Response Curve", "value": "Dynamic (Slope Scale 1.00)" },
+            { "category": "Base", "label": "Horizontal / Vertical", "value": "7 / 7 (Mobile: 115 / 115)" },
+            { "category": "ADS", "label": "Low-Zoom Multiplier", "value": "0.80x" },
+            { "category": "ADS", "label": "Transition Timing", "value": "Instant" },
+            { "category": "Aim Assist", "label": "Type", "value": "Default (Strongest Rotational Tracking)" }
+          ]
+        },
+        {
+          "id": "wz_s_laser_low",
+          "name": "Long-Range 5-5 / 0.75x Anchor",
+          "roleTag": "PRECISION BEAM",
+          "summary": "Ultra-steady low sensitivity with 0.75x ADS scaling for surgical Urzikstan AR beams and sniping.",
+          "weights": [0.38, 0.96, 0.48, 0.42],
+          "whyThisWorks": "Lower base speed combined with 0.75x ADS multiplier removes micro-overshoot on head-glitches, turning 70m+ gunfights into effortless eliminations.",
+          "proTip": "Keep Deadzone minimal (0.03–0.05) without drift so small corrections register cleanly.",
+          "shareCodeLabel": "Warzone Aim Config Code",
+          "shareCode": "WZ-SENS-DYNAMIC-5H5V-ADS075-ANCHOR",
+          "settings": [
+            { "category": "Curve", "label": "Aim Response Curve", "value": "Dynamic" },
+            { "category": "Base", "label": "Horizontal / Vertical", "value": "5 / 5 (Mobile: 90 / 90)" },
+            { "category": "ADS", "label": "Low / High Zoom", "value": "0.75x / 0.85x" },
+            { "category": "ADS", "label": "Transition Timing", "value": "Instant" }
+          ]
+        },
+        {
+          "id": "wz_s_resurgence_fast",
+          "name": "Resurgence 10-10 CQC Whip",
+          "roleTag": "HYPER CQC FLICK",
+          "summary": "High-velocity turn rate with Instant ADS drop-in for dominant 1v3 Rebirth Island movement plays.",
+          "weights": [0.95, 0.60, 0.93, 0.96],
+          "whyThisWorks": "High 10-10 base speed lets you snap 180° out of slide-cancels while dropping to 0.78x on ADS so your close-mid SMG sprays stay controlled.",
+          "proTip": "Center your Static Dot at doorway chest height before sliding — let high speed cover angles, not sloppy over-flicks.",
+          "shareCodeLabel": "Warzone Aim Config Code",
+          "shareCode": "WZ-SENS-DYNAMIC-10H10V-ADS078-CQC",
+          "settings": [
+            { "category": "Curve", "label": "Aim Response Curve", "value": "Dynamic" },
+            { "category": "Base", "label": "Horizontal / Vertical", "value": "10 / 10 (Mobile: 140 / 140)" },
+            { "category": "ADS", "label": "Low-Zoom Multiplier", "value": "0.78x" },
+            { "category": "ADS", "label": "Transition Timing", "value": "Instant" }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "performance",
+      "title": "Performance Optimization",
+      "subtitle": "Frame pacing, Affected FOV, visual clutter removal & footstep EQ",
+      "focusTag": "VISIBILITY & FPS",
+      "dimensions": ["Frame Priority", "Visual Clarity", "Thermal Headroom", "Audio & Stability"],
+      "dimensionWeights": [1.3, 1.1, 1.1, 1.0],
+      "coachQuickPrompts": [
+        "Why is 50% Camera Movement essential in Warzone?",
+        "Best Warzone audio mix for enemy parachute & footstep detection?",
+        "How much FPS do I gain by disabling World & Weapon Motion Blur?"
+      ],
+      "questions": [
+        {
+          "id": "wz_p_q1",
+          "prompt": "What performance target fits your hardware?",
+          "contextHint": "Balances uncapped/120 FPS speed against sustained thermal pacing.",
+          "options": [
+            { "id": "a", "label": "Competitive Peak FPS (90–120+)", "detail": "Lowest latency, all blur/grain/shadows stripped", "weights": [0.98, 0.56, 0.80, 0.72] },
+            { "id": "b", "label": "Crisp Visibility 60–90 FPS", "detail": "Sharp distant outlines with clean contrast", "weights": [0.80, 0.88, 0.76, 0.78] },
+            { "id": "c", "label": "Thermal-Safe Locked 60 FPS", "detail": "Zero late-game thermal drops or battery drain", "weights": [0.72, 0.42, 0.98, 0.92] },
+            { "id": "d", "label": "High-Res Creator Showcase", "detail": "Clean textures and smooth 60 FPS recording", "weights": [0.56, 0.96, 0.46, 0.60] }
+          ]
+        },
+        {
+          "id": "wz_p_q2",
+          "prompt": "Which visual distraction hurts your gunfights most?",
+          "contextHint": "Configures Camera Movement 50%, Motion Blur OFF, and Film Grain 0.",
+          "options": [
+            { "id": "a", "label": "Screen shake during airstrikes", "detail": "Lock 1st-Person Camera Movement to Least (50%)", "weights": [0.88, 0.84, 0.80, 0.88] },
+            { "id": "b", "label": "Dark skins blending into shadows", "detail": "High contrast + shadows minimized + zero film grain", "weights": [0.84, 0.92, 0.76, 0.76] },
+            { "id": "c", "label": "Frame dips in late-circle gas", "detail": "Low particle lighting + clean 60 FPS thermal lock", "weights": [0.80, 0.46, 0.96, 0.90] },
+            { "id": "d", "label": "Blurry textures on long sightlines", "detail": "Fidelity/Sharpening ON with zero Motion Blur", "weights": [0.64, 0.95, 0.55, 0.68] }
+          ]
+        },
+        {
+          "id": "wz_p_q3",
+          "prompt": "What audio setup do you use?",
+          "contextHint": "Sets Warzone Audio Mix for crisp footsteps and parachute pulls.",
+          "options": [
+            { "id": "a", "label": "Competitive Headset / IEMs", "detail": "Headphones Bass Boost / Flex for footsteps", "weights": [0.90, 0.72, 0.80, 0.92] },
+            { "id": "b", "label": "Standard Earbuds", "detail": "Balanced SFX 100% + Music 0% + Dialogue 45%", "weights": [0.78, 0.65, 0.86, 0.88] },
+            { "id": "c", "label": "Device Speakers", "detail": "High treble compression so footsteps cut through", "weights": [0.72, 0.50, 0.94, 0.90] },
+            { "id": "d", "label": "Studio / Recording Mix", "detail": "Clean spatial clarity for both gameplay and clips", "weights": [0.60, 0.92, 0.52, 0.76] }
+          ]
+        },
+        {
+          "id": "wz_p_q4",
+          "prompt": "How long are your Warzone sessions?",
+          "contextHint": "Sets GPU temperature margin and texture streaming cache.",
+          "options": [
+            { "id": "a", "label": "Fast Resurgence Burst", "detail": "Max frames right out of the gate", "weights": [0.96, 0.62, 0.60, 0.72] },
+            { "id": "b", "label": "Standard 1–2 Hour Squad", "detail": "Consistent frame pacing + sharp visibility", "weights": [0.82, 0.82, 0.78, 0.82] },
+            { "id": "c", "label": "Marathon Grind", "detail": "Cool thermals and zero battery throttling", "weights": [0.72, 0.44, 0.98, 0.94] },
+            { "id": "d", "label": "High-Quality Clip Capture", "detail": "Sharp fidelity at locked 60 FPS", "weights": [0.56, 0.96, 0.46, 0.64] }
+          ]
+        }
+      ],
+      "presets": [
+        {
+          "id": "wz_p_competitive_fps",
+          "name": "Competitive Max FPS & Clarity",
+          "roleTag": "ESPORTS VISIBILITY",
+          "summary": "Zero Motion Blur, 50% Camera Shake, Affected FOV, and lean shadows for maximum frames and crisp spotting.",
+          "weights": [0.96, 0.72, 0.80, 0.84],
+          "whyThisWorks": "Cutting 1st-Person Camera Movement to 50% keeps your reticle steady through cluster strikes, while disabling Motion Blur and Film Grain makes distant sprinting silhouettes razor-sharp at peak FPS.",
+          "proTip": "Set 'Weapon Field of View' to Wide so your gun model shrinks visually and opens up bottom-right sightlines.",
+          "shareCodeLabel": "Warzone Perf & Visual Code",
+          "shareCode": "WZ-PERF-LOW-MAXFPS-FOV115-AFFECTED-CAM50",
+          "settings": [
+            { "category": "Graphics", "label": "Visual Quality", "value": "Low / Competitive Performance" },
+            { "category": "Frame Rate", "label": "FPS Target", "value": "High / Uncapped (90–120 FPS)" },
+            { "category": "Camera", "label": "FOV & ADS FOV", "value": "115 FOV • Affected • Wide Weapon FOV" },
+            { "category": "Clarity", "label": "Blur / Grain / Shake", "value": "All Blur OFF • Film Grain 0 • Cam Move 50%" },
+            { "category": "Audio", "label": "Mix", "value": "Headphones Bass Boost • Music 0% • SFX 100%" }
+          ]
+        },
+        {
+          "id": "wz_p_thermal_60",
+          "name": "Cool-Run Stable 60 FPS Lock",
+          "roleTag": "THERMAL ENDURANCE",
+          "summary": "Locked 60 FPS thermal discipline preventing late-circle frame drops and display dimming.",
+          "weights": [0.74, 0.46, 0.98, 0.92],
+          "whyThisWorks": "Capping FPS at 60 with minimal shadows and zero on-demand texture streaming lag keeps device temperatures steady across marathon Resurgence runs.",
+          "proTip": "Switch 'On-Demand Texture Streaming' to Minimal to save both bandwidth and background CPU heat.",
+          "shareCodeLabel": "Warzone Perf & Visual Code",
+          "shareCode": "WZ-PERF-MIN-LOCK60-STREAMMIN-COOL",
+          "settings": [
+            { "category": "Graphics", "label": "Visual Quality", "value": "Min / Low" },
+            { "category": "Frame Rate", "label": "FPS Cap", "value": "60 FPS Locked" },
+            { "category": "Clarity", "label": "Blur & Shake", "value": "Blur OFF • Camera Movement 50%" },
+            { "category": "Streaming", "label": "Textures", "value": "Minimal (Reduced Heat & Ping Spikes)" },
+            { "category": "Audio", "label": "Mix", "value": "SFX 100% • Dialogue 45% • Music 0%" }
+          ]
+        }
+      ]
+    }
+  ]
+}

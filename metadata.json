@@ -1,0 +1,6 @@
+{
+  "name": "LoadoutIQ",
+  "description": "Offline-first tactical shooter loadout, HUD, sensitivity, and performance optimizer with an online Gemini AI Tactical Coach.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

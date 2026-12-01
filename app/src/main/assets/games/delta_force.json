@@ -1,0 +1,565 @@
+{
+  "id": "delta_force",
+  "name": "Delta Force",
+  "shortName": "Delta Force",
+  "genre": "Extraction & Tactical Warfare",
+  "platform": "Mobile / PC Cross-Ops",
+  "tagline": "Hazard Operations extraction & Havoc Warfare ballistic tuning",
+  "bannerKey": "delta",
+  "datasetTier": "Full Meta Dataset",
+  "accentHex": "#00E5FF",
+  "pillars": [
+    {
+      "type": "weapon",
+      "title": "Weapon Optimization",
+      "subtitle": "Gunsmith calibration, control vs. handling balance & share codes",
+      "focusTag": "BALLISTICS",
+      "dimensions": ["Aggression", "Range Control", "Mobility", "Precision"],
+      "dimensionWeights": [1.1, 1.2, 1.0, 1.2],
+      "coachQuickPrompts": [
+        "Which ammo tier should I run with this build in Hazard Operations?",
+        "How should I tune barrel/stock Calibration sliders for recoil?",
+        "Best budget attachment swap to save Tekniq Alloy on extraction runs?"
+      ],
+      "questions": [
+        {
+          "id": "df_w_q1",
+          "prompt": "Which combat environment defines your deployments?",
+          "contextHint": "Balances CQB ADS speed against ballistic velocity and stability.",
+          "options": [
+            { "id": "a", "label": "Admin Building & Tight CQB Rooms", "detail": "Sub-20m hallway breaches and sudden close-range ambushes", "weights": [0.96, 0.20, 0.94, 0.42] },
+            { "id": "b", "label": "All-Range Hazard Operations Flex", "detail": "Indoor vault pushes + outdoor extraction firefights (15–55m)", "weights": [0.70, 0.68, 0.68, 0.74] },
+            { "id": "c", "label": "Havoc Warfare Mid-Long Lanes", "detail": "Sustained beaming across 45–90m capture sectors", "weights": [0.42, 0.90, 0.44, 0.86] },
+            { "id": "d", "label": "Overwatch & Counter-Snipe Ridges", "detail": "High-velocity precision taps from 80m+ sightlines", "weights": [0.22, 0.98, 0.30, 0.98] }
+          ]
+        },
+        {
+          "id": "df_w_q2",
+          "prompt": "What Gunsmith stat trade-off do you prefer?",
+          "contextHint": "Directs Delta Force Control, Handling, Stability, and Accuracy weights.",
+          "options": [
+            { "id": "a", "label": "Max Handling & Hipfire Accuracy", "detail": "Lightning ADS time and tight point-shooting in corridors", "weights": [0.94, 0.24, 0.96, 0.40] },
+            { "id": "b", "label": "Balanced Control + Fast ADS", "detail": "No sluggish optic sway while staying dead accurate on full-auto", "weights": [0.68, 0.66, 0.72, 0.75] },
+            { "id": "c", "label": "Maximum Control & Firing Stability", "detail": "Zero horizontal bounce on long full-auto sprays", "weights": [0.36, 0.92, 0.38, 0.88] },
+            { "id": "d", "label": "Muzzle Velocity & First-Shot Precision", "detail": "Minimal bullet drop and instant armor-piercing follow-ups", "weights": [0.26, 0.96, 0.34, 0.97] }
+          ]
+        },
+        {
+          "id": "df_w_q3",
+          "prompt": "How do you manage armor fights and ammo economy?",
+          "contextHint": "Matches weapon RPM, caliber penetration, and magazine sustain.",
+          "options": [
+            { "id": "a", "label": "Overwhelm with 1000+ RPM Melt", "detail": "Shred armor or legs before the enemy can react", "weights": [0.96, 0.22, 0.90, 0.42] },
+            { "id": "b", "label": "Versatile 5.56 / 5.8mm Squad Wipe", "detail": "45-round sustain capable of dropping full trios", "weights": [0.72, 0.70, 0.68, 0.74] },
+            { "id": "c", "label": "Heavy Mid-Long Suppression Beam", "detail": "Laser consistency that forces enemies off head-glitches", "weights": [0.40, 0.88, 0.42, 0.86] },
+            { "id": "d", "label": "High-Tier 7.62 Precision 2-Tap", "detail": "Two clean upper-chest/head hits to preserve ammo value", "weights": [0.24, 0.96, 0.32, 0.98] }
+          ]
+        },
+        {
+          "id": "df_w_q4",
+          "prompt": "Which Operator style do you run most often?",
+          "contextHint": "Aligns weapon weight and suppressor stealth with squad role.",
+          "options": [
+            { "id": "a", "label": "Assault Breacher (D-Wolf / Vyron)", "detail": "Exo-boost or dash flanks with aggressive entry speed", "weights": [0.95, 0.25, 0.95, 0.44] },
+            { "id": "b", "label": "Tactical Support / Medic (Stinger)", "detail": "Reliable suppressed rifle that handles any unexpected duel", "weights": [0.66, 0.70, 0.66, 0.76] },
+            { "id": "c", "label": "Engineer / Lane Lockdown (Shepherd)", "detail": "Anchor choke points and dominate open sightlines", "weights": [0.38, 0.90, 0.40, 0.86] },
+            { "id": "d", "label": "Recon Marksman (Luna / Hackclaw)", "detail": "Intel ping into suppressed precision eliminations", "weights": [0.24, 0.98, 0.35, 0.97] }
+          ]
+        }
+      ],
+      "presets": [
+        {
+          "id": "df_w_vector_cqb",
+          "name": "Vector — Zero-Delay Corridor Shredder",
+          "roleTag": "CQB EXTRACTION SMG",
+          "summary": "Blistering close-quarters SMG tuned for tight hipfire spread, rapid ADS, and instant Admin Building wipes.",
+          "weights": [0.95, 0.22, 0.95, 0.42],
+          "whyThisWorks": "The Vector's unmatched fire rate dominates sub-20m rooms in Zero Dam and Brakkesh. Combining the Long Barrel, Precision Laser, and 40-Round Drum controls horizontal bloom while keeping Handling high enough to snap out of sprint.",
+          "proTip": "Pair with a PEQ-2 Laser toggled ON inside buildings — your hipfire reticle tightens enough to beam doorways without even scoping.",
+          "shareCodeLabel": "Delta Force Gunsmith Code",
+          "shareCode": "Vector Submachine Gun-6F9C2M80B4K7Q1P9",
+          "settings": [
+            { "category": "Weapon", "label": "Platform", "value": "Vector (.45 ACP SMG)" },
+            { "category": "Muzzle", "label": "Recoil Control", "value": "Poseidon Flash Hider" },
+            { "category": "Barrel", "label": "Velocity & Range", "value": "Vector Long Barrel" },
+            { "category": "Foregrip", "label": "Handling", "value": "RK-0 Foregrip + PEQ-2 Laser" },
+            { "category": "Magazine", "label": "Capacity", "value": "Vector 40-Round Drum Mag" },
+            { "category": "Optic", "label": "Sight", "value": "Panoramic Red Dot Sight" },
+            { "category": "Calibration", "label": "Tuning", "value": "Barrel +20g Weight • Stock -12mm Length" }
+          ]
+        },
+        {
+          "id": "df_w_m4a1_flex",
+          "name": "M4A1 — Hazard Ops All-Rounder",
+          "roleTag": "TACTICAL FLEX AR",
+          "summary": "Suppressed 5.56mm workhorse balancing crisp 240ms ADS speed with flat vertical recoil from 10m to 60m.",
+          "weights": [0.70, 0.68, 0.70, 0.75],
+          "whyThisWorks": "Whisper Tactical Suppressor conceals your extraction audio signature while AR Gabriel Long Barrel pushes muzzle velocity past 700 m/s. The 45-Round Extended Mag lets you wipe armored squads without getting caught mid-reload.",
+          "proTip": "Load Tier-4 M995/M855A1 rounds in your primary mag and keep budget rounds in your safebox backup stack for AI guards.",
+          "shareCodeLabel": "Delta Force Gunsmith Code",
+          "shareCode": "M4A1 Assault Rifle-6F9D8K40A9T2R6X1",
+          "settings": [
+            { "category": "Weapon", "label": "Platform", "value": "M4A1 (5.56x45mm AR)" },
+            { "category": "Muzzle", "label": "Stealth & Control", "value": "Whisper Tactical Suppressor" },
+            { "category": "Barrel", "label": "Ballistics", "value": "AR Gabriel Long Barrel Combo" },
+            { "category": "Foregrip", "label": "Recoil Balance", "value": "Secret Order Bevel Foregrip" },
+            { "category": "Stock & Grip", "label": "Handling", "value": "416 Light Stock • AR Heavy Tower Grip" },
+            { "category": "Magazine", "label": "Sustain", "value": "45-Round Extended Mag" },
+            { "category": "Optic", "label": "Sight", "value": "Cobra Accuracy Sight (1x)" }
+          ]
+        },
+        {
+          "id": "df_w_ci19_warfare",
+          "name": "CI-19 — Zero-Recoil Warfare Beam",
+          "roleTag": "MID-LONG LASER AR",
+          "summary": "Maximum Control & Firing Stability rifle engineered to lock down Havoc Warfare sectors and shred head-glitches at 70m.",
+          "weights": [0.40, 0.90, 0.42, 0.88],
+          "whyThisWorks": "Bastion Horizontal Compensator and Newtype Rapid Gas Block eliminate side-to-side horizontal jitter—the hardest recoil axis to counter on touchscreens—turning the CI-19 into a relentless mid-long beam.",
+          "proTip": "Calibrate the foregrip toward Stability +4% and Optic Eyepiece back -1.5 steps for clean visual recoil during sustained bursts.",
+          "shareCodeLabel": "Delta Force Gunsmith Code",
+          "shareCode": "CI-19 Assault Rifle-6F9E1V50C8N4W3J7",
+          "settings": [
+            { "category": "Weapon", "label": "Platform", "value": "CI-19 (5.8x42mm AR)" },
+            { "category": "Muzzle", "label": "Horizontal Control", "value": "Bastion Horizontal Compensator" },
+            { "category": "Barrel", "label": "Gas & Range", "value": "Newtype Leviathan Long Barrel" },
+            { "category": "Foregrip", "label": "Stability", "value": "Resonant Ergonomic Grip" },
+            { "category": "Stock", "label": "Control", "value": "Newtype Stable Stock" },
+            { "category": "Magazine", "label": "Sustain", "value": "5.8 Newtype 60-Round Drum" },
+            { "category": "Optic", "label": "Sight", "value": "Recon 1.5/5x Variable Scope" }
+          ]
+        },
+        {
+          "id": "df_w_sr25_marksman",
+          "name": "SR-25 — Recon Overwatch DMR",
+          "roleTag": "PRECISION MARKSMAN",
+          "summary": "Suppressed 7.62x51mm DMR delivering devastating 2-tap precision with ultra-low reticle bounce across 100m+ sightlines.",
+          "weights": [0.24, 0.97, 0.32, 0.98],
+          "whyThisWorks": "Stacking the Nova Long Barrel with M7 Practical Suppressor maximizes bullet velocity so you barely need to lead moving targets. High Stability keeps the LPVO reticle centered between rapid follow-up taps.",
+          "proTip": "Use 1x canted/LPVO mode while rotating between cover and toggle to 5x only once you hold high-ground angles.",
+          "shareCodeLabel": "Delta Force Gunsmith Code",
+          "shareCode": "SR-25 Marksman Rifle-6F9F7H20E3M9L5Z4",
+          "settings": [
+            { "category": "Weapon", "label": "Platform", "value": "SR-25 (7.62x51mm DMR)" },
+            { "category": "Muzzle", "label": "Stealth & Velocity", "value": "M7 Practical Suppressor" },
+            { "category": "Barrel", "label": "Range & Stability", "value": "SR-25 Nova Long Barrel" },
+            { "category": "Foregrip", "label": "Sway Reduction", "value": "X25U Angled Combat Grip" },
+            { "category": "Stock", "label": "Stability", "value": "UR Spec Ops Tactical Stock" },
+            { "category": "Magazine", "label": "Rounds", "value": "SR-25 20-Round Mag" },
+            { "category": "Optic", "label": "Sight", "value": "LPVO 1x–5x Tactical Variable" }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "hud",
+      "title": "HUD Optimization",
+      "subtitle": "Tactical lean peek clusters, gadget ergonomics & mobile layout codes",
+      "focusTag": "TACTICAL HUD",
+      "dimensions": ["Finger Complexity", "Lean & Gadget Tech", "Screen Clarity", "Rapid ADS Split"],
+      "dimensionWeights": [1.3, 1.2, 0.9, 1.1],
+      "coachQuickPrompts": [
+        "Should I enable Auto-ADS When Leaning in Delta Force?",
+        "Where should I place Operator Ult & Med Syringe for panic fights?",
+        "How do I stop mis-tapping Lean Left/Right during close quarters?"
+      ],
+      "questions": [
+        {
+          "id": "df_h_q1",
+          "prompt": "How many fingers do you use in Delta Force Mobile?",
+          "contextHint": "Organizes Fire, ADS, Lean Left/Right, and Operator Ability clusters.",
+          "options": [
+            { "id": "a", "label": "2-Finger Thumbs", "detail": "Streamlined ergonomics with Auto-Lean assist", "weights": [0.16, 0.30, 0.88, 0.25] },
+            { "id": "b", "label": "3-Finger Tactical Hybrid", "detail": "Left index fires while thumbs control aim and leans", "weights": [0.52, 0.62, 0.74, 0.62] },
+            { "id": "c", "label": "4-Finger Extraction Claw", "detail": "Dual index fingers for simultaneous Lean + ADS + Fire", "weights": [0.85, 0.90, 0.64, 0.90] },
+            { "id": "d", "label": "5-Finger Spec-Ops Claw", "detail": "Dedicated fingers for jiggle-leaning, crouch, and tactical gadgets", "weights": [0.98, 0.98, 0.56, 0.96] }
+          ]
+        },
+        {
+          "id": "df_h_q2",
+          "prompt": "How heavily do you rely on Left/Right Lean Peeking?",
+          "contextHint": "Determines Lean button sizing, Hold vs. Tap mode, and Peek & Open Scope.",
+          "options": [
+            { "id": "a", "label": "Rarely — Straight Angle Swings", "detail": "Keep Lean tucked away to reduce screen clutter", "weights": [0.20, 0.18, 0.92, 0.30] },
+            { "id": "b", "label": "Deliberate Corner Holding", "detail": "Tap-to-Lean when holding extraction choke points", "weights": [0.50, 0.60, 0.78, 0.58] },
+            { "id": "c", "label": "Aggressive Jiggle-Lean Peeking", "detail": "Hold-to-Lean rapid shoulder checks around every pillar", "weights": [0.86, 0.94, 0.62, 0.90] },
+            { "id": "d", "label": "Pro Lean-Crouch-Shoot Combos", "detail": "Instant micro-lean head-glitching paired with tactical gadgets", "weights": [0.96, 0.98, 0.54, 0.96] }
+          ]
+        },
+        {
+          "id": "df_h_q3",
+          "prompt": "How do you trigger Operator Gadgets & Healing?",
+          "contextHint": "Positions tactical gear, med-wheel, and armor repair for zero panic fumbling.",
+          "options": [
+            { "id": "a", "label": "Safe Bottom Bar Access", "detail": "Heal behind cover with clearly labeled buttons", "weights": [0.22, 0.30, 0.85, 0.28] },
+            { "id": "b", "label": "Right-Thumb Quick Arc", "detail": "Fast tactical grenade & med wheel beside jump/crouch", "weights": [0.55, 0.65, 0.72, 0.65] },
+            { "id": "c", "label": "Index-Triggered Combat Utility", "detail": "Throw flashes/smokes without taking thumbs off aim or movement", "weights": [0.86, 0.92, 0.62, 0.92] },
+            { "id": "d", "label": "Instant Split-Index Utility", "detail": "Full combat utility and laser toggle reachable mid-strafe", "weights": [0.96, 0.96, 0.58, 0.96] }
+          ]
+        },
+        {
+          "id": "df_h_q4",
+          "prompt": "What is your HUD opacity & minimap priority?",
+          "contextHint": "Balances wide Extraction threat scanning against tactile confidence.",
+          "options": [
+            { "id": "a", "label": "Maximum Sightline Clarity", "detail": "Low 25% opacity so distant bush/window movement pops", "weights": [0.35, 0.45, 0.96, 0.45] },
+            { "id": "b", "label": "Clear Tactical Readability", "detail": "40% opacity with enlarged sound-compass & minimap", "weights": [0.60, 0.66, 0.78, 0.68] },
+            { "id": "c", "label": "Bold Anti-Misclick Clusters", "detail": "Enlarged Lean/ADS pads for high-pressure fights", "weights": [0.84, 0.88, 0.60, 0.88] },
+            { "id": "d", "label": "18% Ghost Muscle Memory", "detail": "Ultra-transparent HUD for pro-level peripheral awareness", "weights": [0.95, 0.95, 0.82, 0.95] }
+          ]
+        }
+      ],
+      "presets": [
+        {
+          "id": "df_h_2thumb",
+          "name": "2-Finger Clean Ops Thumbs",
+          "roleTag": "ACCESSIBLE THUMBS",
+          "summary": "Uncluttered 2-finger HUD featuring Peek-and-Open-Scope assist so you still win tight angle battles effortlessly.",
+          "weights": [0.18, 0.28, 0.90, 0.26],
+          "whyThisWorks": "Enabling 'Peek & Open Scope' lets thumb players lean and ADS with a single tap, eliminating awkward finger stretches while keeping the center 75% of the screen completely open for spotting distant operators.",
+          "proTip": "Keep 'Tap to Heal' enabled so you can immediately pop bandages/injectors while sprinting behind cover.",
+          "shareCodeLabel": "Delta Force HUD Code",
+          "shareCode": "DF-HUD-2T-8841-2093-612",
+          "settings": [
+            { "category": "Grip", "label": "Layout Type", "value": "2-Finger Thumbs" },
+            { "category": "Leaning", "label": "Peek Mode", "value": "Tap to Lean + Peek & Open Scope ON" },
+            { "category": "Fire Mode", "label": "ADS", "value": "1-Tap ADS + Dedicated Hipfire" },
+            { "category": "Utility", "label": "Gadgets & Meds", "value": "Lower-Right Safe Arc (115%)" },
+            { "category": "Opacity", "label": "Transparency", "value": "30% Combat Buttons" },
+            { "category": "Compass", "label": "Sound Visuals", "value": "Top-Center High Contrast" }
+          ]
+        },
+        {
+          "id": "df_h_3hybrid",
+          "name": "3-Finger Tactical Breacher",
+          "roleTag": "BALANCED 3-FINGER",
+          "summary": "Left-index firing paired with ergonomic right-side Lean and ADS cluster for fluid corridor clearing.",
+          "weights": [0.54, 0.64, 0.75, 0.64],
+          "whyThisWorks": "Offloading primary fire to your left index lets your right thumb track smoothly while tapping Lean buttons positioned cleanly above your thumb arc.",
+          "proTip": "Enable 'Camera Rotation While Leaning: OFF' if your thumb tends to nudge the screen when toggling peek.",
+          "shareCodeLabel": "Delta Force HUD Code",
+          "shareCode": "DF-HUD-3F-6724-5108-339",
+          "settings": [
+            { "category": "Grip", "label": "Layout Type", "value": "3-Finger (Left Index Fire)" },
+            { "category": "Leaning", "label": "Peek Mode", "value": "Tap to Lean (Right Mid-Arc)" },
+            { "category": "Fire Mode", "label": "ADS", "value": "Tap ADS + Top-Left Fire (148%)" },
+            { "category": "Utility", "label": "Operator Skill", "value": "Left Side Below Fire (Fast Index Tap)" },
+            { "category": "Opacity", "label": "Transparency", "value": "38% Opacity" },
+            { "category": "Loot", "label": "Interact Box", "value": "Right Mid-Edge (Zero Fire Overlap)" }
+          ]
+        },
+        {
+          "id": "df_h_4claw",
+          "name": "4-Finger Hazard Claw",
+          "roleTag": "EXTRACTION 4-CLAW",
+          "summary": "Precision dual-index layout built for Hold-to-Lean jiggle peeking, instant Hold-ADS, and rapid tactical utility.",
+          "weights": [0.85, 0.91, 0.64, 0.91],
+          "whyThisWorks": "Placing Hold-to-Lean Left/Right directly adjacent to your right-index ADS pad lets you micro-peek doorways and snap back behind hard cover faster than human reaction time without disturbing your aim thumb.",
+          "proTip": "Set Hold-to-Lean with 'Peek & Open Scope: OFF' so you can quick-info peek corners in full peripheral view before committing to ADS.",
+          "shareCodeLabel": "Delta Force HUD Code",
+          "shareCode": "DF-HUD-4C-9103-7742-488",
+          "settings": [
+            { "category": "Grip", "label": "Layout Type", "value": "4-Finger Full Claw" },
+            { "category": "Leaning", "label": "Peek Mode", "value": "Hold to Lean (Top-Right Index)" },
+            { "category": "Fire Mode", "label": "ADS", "value": "Hold to ADS • ADS Rotation OFF" },
+            { "category": "Top-Left", "label": "Left Index", "value": "Fire (155%) • Tactical Gadget • Laser" },
+            { "category": "Top-Right", "label": "Right Index", "value": "ADS (145%) • Lean L/R • Crouch" },
+            { "category": "Opacity", "label": "Transparency", "value": "25% Clean Peripheral Opacity" }
+          ]
+        },
+        {
+          "id": "df_h_5claw",
+          "name": "5-Finger Spec-Ops Ghost",
+          "roleTag": "PRO 5-CLAW",
+          "summary": "Zero-compromise esports HUD separating Lean, ADS, Fire, Crouch/Prone, and Operator Ult across 5 active digits.",
+          "weights": [0.97, 0.97, 0.72, 0.97],
+          "whyThisWorks": "With left middle finger handling Crouch/Jump and right index dedicated purely to ADS + Lean L/R, you can execute seamless crouch-lean sprays while keeping 18% ghost opacity for long-range Extraction spotting.",
+          "proTip": "Move the Cancel Throw/Reload button near your left thumb so you can fake-peek grenades and cancel cleanly mid-duel.",
+          "shareCodeLabel": "Delta Force HUD Code",
+          "shareCode": "DF-HUD-5C-9940-8126-590",
+          "settings": [
+            { "category": "Grip", "label": "Layout Type", "value": "5-Finger Competitive Claw" },
+            { "category": "Leaning", "label": "Peek Mode", "value": "Hold to Lean • Camera Rot OFF" },
+            { "category": "Left Hand", "label": "Index + Middle", "value": "Fire + Gadget (Idx) • Crouch/Jump (Mid)" },
+            { "category": "Right Hand", "label": "Index + Thumb", "value": "Hold ADS + Lean L/R (Idx) • Aim (Thumb)" },
+            { "category": "Opacity", "label": "Transparency", "value": "18% Ghost Profile" },
+            { "category": "Tactical", "label": "Zoom Toggle", "value": "Adjacent to Right Index (125%)" }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "sensitivity",
+      "title": "Accuracy & Sensitivity",
+      "subtitle": "Optic scaling, Gyro recoil dampening & Delta Force sensitivity codes",
+      "focusTag": "OPTIC TUNING",
+      "dimensions": ["Flick Speed", "Tracking Stability", "Gyro Reliance", "Close-Range Snap"],
+      "dimensionWeights": [1.1, 1.2, 1.3, 1.0],
+      "coachQuickPrompts": [
+        "How should I scale 1x vs 3.5x vs 5x optic sensitivity in Delta Force?",
+        "Why does my horizontal sway feel loose on long-range sprays?",
+        "Give me a 3-step Firing Range sensitivity check routine."
+      ],
+      "questions": [
+        {
+          "id": "df_s_q1",
+          "prompt": "How do you use Gyroscope in Delta Force?",
+          "contextHint": "Balances physical tilt stability against touch thumb sensitivity.",
+          "options": [
+            { "id": "a", "label": "Touch Only (Gyro OFF)", "detail": "Predictable thumb-only recoil control and camera sweeps", "weights": [0.64, 0.74, 0.05, 0.65] },
+            { "id": "b", "label": "Scope-On Gyro Assist", "detail": "Thumb navigation + gentle gyro tilt to stabilize 1x–5x optics", "weights": [0.58, 0.88, 0.56, 0.58] },
+            { "id": "c", "label": "Full Gyro Always ON", "detail": "High-authority gyro recoil pulls and rapid multi-target snaps", "weights": [0.85, 0.84, 0.96, 0.86] },
+            { "id": "d", "label": "Low-Sens Long-Range Touch", "detail": "Ultra-calm thumb tracking for DMRs and long Warfare beams", "weights": [0.32, 0.96, 0.14, 0.34] }
+          ]
+        },
+        {
+          "id": "df_s_q2",
+          "prompt": "Where does your aim most often break down?",
+          "contextHint": "Identifies whether hipfire speed, optic dampening, or firing sync is off.",
+          "options": [
+            { "id": "a", "label": "Slow reaction to close flankers", "detail": "Can't whip 180° fast enough in tight rooms", "weights": [0.95, 0.45, 0.50, 0.95] },
+            { "id": "b", "label": "Micro-jitter at 50m+ targets", "detail": "Reticle bounces left/right past distant heads", "weights": [0.34, 0.96, 0.38, 0.36] },
+            { "id": "c", "label": "First 8 rounds climb too fast", "detail": "Vertical kick outruns my downward pull speed", "weights": [0.64, 0.86, 0.78, 0.66] },
+            { "id": "d", "label": "1x to 4x scope transition feels jarring", "detail": "Need harmonized Per-Optic focal scaling", "weights": [0.56, 0.90, 0.55, 0.54] }
+          ]
+        },
+        {
+          "id": "df_s_q3",
+          "prompt": "Which rotation curve feels most natural to your thumb?",
+          "contextHint": "Selects Fixed Speed vs. Distance/Speed Acceleration.",
+          "options": [
+            { "id": "a", "label": "Fixed Speed (1:1 Muscle Memory)", "detail": "Pure consistency for competitive tracking and flicks", "weights": [0.64, 0.90, 0.55, 0.65] },
+            { "id": "b", "label": "Speed Acceleration (Fast Whip)", "detail": "Calm micro-aim on slow drags, instant 180° on fast flicks", "weights": [0.94, 0.52, 0.35, 0.94] },
+            { "id": "c", "label": "Ultra-Steady Low Fixed", "detail": "Laser-flat horizontal lines across open Warfare fields", "weights": [0.34, 0.96, 0.25, 0.38] },
+            { "id": "d", "label": "Fixed Touch + High Gyro", "detail": "Thumb centers camera, wrist executes every micro-flick", "weights": [0.84, 0.84, 0.96, 0.86] }
+          ]
+        },
+        {
+          "id": "df_s_q4",
+          "prompt": "What is your go-to optic magnification?",
+          "contextHint": "Weights Red-Dot CQB speed vs. 2x–5x variable scope smoothness.",
+          "options": [
+            { "id": "a", "label": "Iron Sights / 1x Red Dot CQB", "detail": "High-tempo room clearing and fast flicks", "weights": [0.94, 0.50, 0.60, 0.95] },
+            { "id": "b", "label": "1x + 2x Tactical Hybrid", "detail": "Versatile Hazard Operations engagement coverage", "weights": [0.66, 0.84, 0.60, 0.68] },
+            { "id": "c", "label": "3x–5x Variable & Marksman", "detail": "Long-range precision taps and overwatch", "weights": [0.34, 0.96, 0.42, 0.36] },
+            { "id": "d", "label": "Full-Gyro Multi-Optic", "detail": "Aggressive gyro sprays across 1x through 4x scopes", "weights": [0.86, 0.85, 0.96, 0.86] }
+          ]
+        }
+      ],
+      "presets": [
+        {
+          "id": "df_s_precision_touch",
+          "name": "Tactical Fixed-Speed Precision",
+          "roleTag": "LONG-RANGE TOUCH",
+          "summary": "Calm Fixed-Speed touch scaling with Per-Optic damping for razor-sharp 50–100m headshots and zero jitter.",
+          "weights": [0.36, 0.96, 0.12, 0.38],
+          "whyThisWorks": "Enabling 'Focal Length Sensitivity Scaling' keeps your perceived turn speed identical across 1x, 2x, and 5x optics, stopping mid-fight reticle over-correction on distant enemies.",
+          "proTip": "Turn Horizontal-to-Vertical ratio slightly lower on vertical (85%) if you rely on touch alone so left-right tracking stays locked on the head horizon.",
+          "shareCodeLabel": "Delta Force Sensitivity Code",
+          "shareCode": "DF-SENS-FX-3091-4420-118",
+          "settings": [
+            { "category": "Curve", "label": "Rotation Mode", "value": "Fixed Speed" },
+            { "category": "Camera", "label": "Standard / 1x Red Dot", "value": "92 / 102" },
+            { "category": "Optics", "label": "2x / 3.5x / 5x", "value": "74 / 52 / 36" },
+            { "category": "Firing", "label": "Standard / 1x Red Dot", "value": "88 / 98" },
+            { "category": "Gyroscope", "label": "Mode", "value": "OFF" },
+            { "category": "Assist", "label": "Focal Length Scaling", "value": "ON (Consistent Across Zooms)" }
+          ]
+        },
+        {
+          "id": "df_s_ads_gyro",
+          "name": "Scope-Gyro Extraction Control",
+          "roleTag": "HYBRID ADS GYRO",
+          "summary": "Responsive Fixed Speed touch turns backed by Scope-On Gyroscope for clean vertical recoil pulls on M4A1 and CI-19.",
+          "weights": [0.62, 0.88, 0.58, 0.62],
+          "whyThisWorks": "Scope-On Gyro activates the instant you ADS, letting tiny wrist tilts absorb Delta Force's realistic first-shot kick while keeping hipfire movement calm and steady.",
+          "proTip": "Use 120 Gyro on 1x Red Dot and drop to 65 on 3.5x so magnified scopes stay rock-steady when holding angles.",
+          "shareCodeLabel": "Delta Force Sensitivity Code",
+          "shareCode": "DF-SENS-HG-5520-7814-245",
+          "settings": [
+            { "category": "Curve", "label": "Rotation Mode", "value": "Fixed Speed" },
+            { "category": "Camera", "label": "Standard / 1x / 2x", "value": "108 / 118 / 86" },
+            { "category": "Firing", "label": "Standard / 1x / 2x", "value": "104 / 115 / 84" },
+            { "category": "Gyroscope", "label": "Mode", "value": "Scope-On (ADS Only)" },
+            { "category": "Gyro ADS", "label": "1x / 2x / 3.5x / 5x", "value": "120 / 92 / 65 / 44" },
+            { "category": "Assist", "label": "ADS Transition", "value": "Switch While Opening Scope" }
+          ]
+        },
+        {
+          "id": "df_s_cqb_snap",
+          "name": "CQB Speed-Accel Snap",
+          "roleTag": "AGGRESSIVE BREACHER",
+          "summary": "Fast Speed Acceleration curve engineered for instant hallway 180° turns and aggressive Vector/SMG flicks.",
+          "weights": [0.95, 0.50, 0.30, 0.95],
+          "whyThisWorks": "A 135 Standard Camera base with Speed Acceleration (110) lets you clear multi-door Admin rooms rapidly with one thumb swipe while maintaining controlled slow-drag tracking.",
+          "proTip": "Practice 90° and 180° flick-stops in the Firing Range on the closest steel targets until you stop dead-center without micro-correcting.",
+          "shareCodeLabel": "Delta Force Sensitivity Code",
+          "shareCode": "DF-SENS-CQ-7748-1902-371",
+          "settings": [
+            { "category": "Curve", "label": "Rotation Mode", "value": "Speed Acceleration (110)" },
+            { "category": "Camera", "label": "Standard / 1x / 2x", "value": "135 / 145 / 102" },
+            { "category": "Firing", "label": "Standard / 1x / 2x", "value": "132 / 140 / 98" },
+            { "category": "Gyroscope", "label": "Mode", "value": "OFF (Optional 75 ADS)" },
+            { "category": "Assist", "label": "Sprint Turn Boost", "value": "Enabled" },
+            { "category": "FOV", "label": "ADS Sync", "value": "Sync FOV While Scoped: ON" }
+          ]
+        },
+        {
+          "id": "df_s_full_gyro",
+          "name": "Full-Gyro Pro Ballistics",
+          "roleTag": "PRO FULL GYRO",
+          "summary": "High-authority Always-ON Gyroscope built for elite multi-target transfers and full-auto 50m beams.",
+          "weights": [0.86, 0.85, 0.96, 0.88],
+          "whyThisWorks": "Running 230 Red-Dot Firing Gyro gives you immediate vertical recoil authority on high-RPM rifles while freeing your thumb strictly for rapid directional camera flips.",
+          "proTip": "Match Camera Gyro and Firing Gyro within 10–15 points so tracking a sprinting operator feels identical before and after firing.",
+          "shareCodeLabel": "Delta Force Sensitivity Code",
+          "shareCode": "DF-SENS-FG-9012-6635-492",
+          "settings": [
+            { "category": "Curve", "label": "Rotation Mode", "value": "Fixed Speed" },
+            { "category": "Touch Camera", "label": "Standard / 1x", "value": "116 / 126" },
+            { "category": "Gyroscope", "label": "Mode", "value": "Always ON" },
+            { "category": "Gyro Camera", "label": "Std / 1x / 2x / 3.5x", "value": "210 / 220 / 165 / 110" },
+            { "category": "Gyro Firing", "label": "Std / 1x / 2x / 3.5x", "value": "220 / 235 / 175 / 118" },
+            { "category": "Assist", "label": "Focal Length Scaling", "value": "ON" }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "performance",
+      "title": "Performance Optimization",
+      "subtitle": "Warfare 64-player FPS stability, foliage visibility & audio cues",
+      "focusTag": "ENGINE TUNING",
+      "dimensions": ["Frame Priority", "Visual Clarity", "Thermal Headroom", "Battery Endurance"],
+      "dimensionWeights": [1.3, 1.1, 1.1, 0.9],
+      "coachQuickPrompts": [
+        "Best Delta Force audio mix to hear crouch-walkers in Hazard Ops?",
+        "Why does Havoc Warfare drop frames during artillery strikes?",
+        "What FOV gives the best balance of target size and awareness?"
+      ],
+      "questions": [
+        {
+          "id": "df_p_q1",
+          "prompt": "Which mode pushes your device hardest?",
+          "contextHint": "Havoc Warfare 48-player explosions demand higher thermal margin than Hazard Ops.",
+          "options": [
+            { "id": "a", "label": "Havoc Warfare Chaos (Max FPS)", "detail": "Smoke, vehicles, and explosions everywhere — zero drops allowed", "weights": [0.98, 0.42, 0.86, 0.55] },
+            { "id": "b", "label": "Hazard Operations Extraction", "detail": "Spotting camouflaged operators at 80m with smooth frames", "weights": [0.80, 0.78, 0.76, 0.65] },
+            { "id": "c", "label": "Long Battery / Mid-Range Device", "detail": "Prevent thermal dimming and frame stutters over long raids", "weights": [0.72, 0.34, 0.96, 0.96] },
+            { "id": "d", "label": "Ultra Visuals / Flagship Capture", "detail": "High-detail lighting and crisp recordings on flagship silicon", "weights": [0.54, 0.96, 0.42, 0.36] }
+          ]
+        },
+        {
+          "id": "df_p_q2",
+          "prompt": "What screen refresh & hardware tier are you running?",
+          "contextHint": "Targets optimal FPS ceiling without triggering thermal throttle.",
+          "options": [
+            { "id": "a", "label": "120Hz Flagship / Gaming Phone", "detail": "Capable of 90–120 FPS competitive frame pacing", "weights": [0.96, 0.64, 0.70, 0.45] },
+            { "id": "b", "label": "90Hz Upper Mid-Range", "detail": "Best at 60–90 FPS with lean shadows", "weights": [0.82, 0.60, 0.84, 0.68] },
+            { "id": "c", "label": "60Hz Standard / Older Phone", "detail": "Must lock steady 60 FPS with minimal RAM pressure", "weights": [0.74, 0.32, 0.96, 0.94] },
+            { "id": "d", "label": "High-End Tablet / Capture Rig", "detail": "Extra cooling headroom for high textures", "weights": [0.60, 0.95, 0.50, 0.42] }
+          ]
+        },
+        {
+          "id": "df_p_q3",
+          "prompt": "What visual trade-off helps you spot enemies fastest?",
+          "contextHint": "Controls Shadow Quality, Volumetric Fog, and Anti-Aliasing.",
+          "options": [
+            { "id": "a", "label": "Stripped Shadows & Max Frames", "detail": "Flat lighting exposes operators hiding in dark corners", "weights": [0.96, 0.42, 0.86, 0.60] },
+            { "id": "b", "label": "Sharp Distant Silhouettes (AA ON)", "detail": "Eliminate shimmering fences/trees so movement stands out", "weights": [0.78, 0.84, 0.74, 0.58] },
+            { "id": "c", "label": "Coolest GPU Load Possible", "detail": "Avoid thermal brightness drops at all costs", "weights": [0.70, 0.32, 0.98, 0.95] },
+            { "id": "d", "label": "Rich Textures & Clean Lighting", "detail": "Sharp cinematic look at stable 60 FPS", "weights": [0.52, 0.96, 0.44, 0.38] }
+          ]
+        },
+        {
+          "id": "df_p_q4",
+          "prompt": "How long do you deploy per session?",
+          "contextHint": "Balances peak burst FPS vs. sustained thermal endurance.",
+          "options": [
+            { "id": "a", "label": "Quick Tactical Raids (20–40m)", "detail": "Run peak refresh rate immediately", "weights": [0.95, 0.65, 0.55, 0.40] },
+            { "id": "b", "label": "Standard Squad Night (1–1.5h)", "detail": "Balanced visuals + crisp frame stability", "weights": [0.82, 0.72, 0.78, 0.68] },
+            { "id": "c", "label": "Extended Grind (2+ Hours)", "detail": "Strict thermal and battery conservation", "weights": [0.70, 0.34, 0.96, 0.96] },
+            { "id": "d", "label": "Showcase / Highlight Recording", "detail": "High visual detail with consistent 60 FPS capture", "weights": [0.54, 0.96, 0.44, 0.38] }
+          ]
+        }
+      ],
+      "presets": [
+        {
+          "id": "df_p_warfare_120",
+          "name": "Warfare 120 FPS Zero-Drop",
+          "roleTag": "ESPORTS MAX FPS",
+          "summary": "Minimum shadow/particle overhead engineered to hold 90–120 FPS through dense smoke and vehicle battles.",
+          "weights": [0.97, 0.42, 0.84, 0.50],
+          "whyThisWorks": "Dropping Graphics to Standard/Low while disabling Shadows and Dynamic Blur cuts GPU spike latency during Havoc Warfare artillery barrages by over 40%, keeping aim response razor-crisp.",
+          "proTip": "Enable 'HRTF / 3D Headphone Spatial Audio' and lower UI/Music to 0% so suppressed shots and footsteps cut clearly through explosions.",
+          "shareCodeLabel": "Delta Force Perf Profile",
+          "shareCode": "DF-PERF-STD-120FPS-SHADOWOFF-FOV95",
+          "settings": [
+            { "category": "Graphics", "label": "Quality Preset", "value": "Standard (Smooth Competitive)" },
+            { "category": "Frame Rate", "label": "FPS Target", "value": "Ultimate (90–120 FPS)" },
+            { "category": "Visibility", "label": "Shadows & Motion Blur", "value": "Both OFF" },
+            { "category": "Camera", "label": "Field of View", "value": "95 FOV (Wide Flank Vision)" },
+            { "category": "Audio", "label": "Tactical EQ", "value": "HRTF ON • SFX 100% • Music 0%" },
+            { "category": "Network", "label": "Low-Latency Mode", "value": "Enabled (Wi-Fi / 5G Priority)" }
+          ]
+        },
+        {
+          "id": "df_p_extraction_clarity",
+          "name": "Hazard Ops Eagle-Eye Clarity",
+          "roleTag": "EXTRACTION VISIBILITY",
+          "summary": "Anti-aliased crisp distant detail at 60–90 FPS so prone snipers and bush movement pop immediately.",
+          "weights": [0.80, 0.80, 0.76, 0.64],
+          "whyThisWorks": "In Hazard Operations, spotting an operator 0.5 seconds earlier wins the raid. Enabling Anti-Aliasing on Exquisite/Balanced textures stops tree and fence pixel-shimmer so real player movement grabs your eye instantly.",
+          "proTip": "Set FOV to 88–90 instead of maxing it out — slightly tighter FOV makes distant targets ~12% larger on mobile screens.",
+          "shareCodeLabel": "Delta Force Perf Profile",
+          "shareCode": "DF-PERF-BAL-90FPS-AAON-FOV88-HRTF",
+          "settings": [
+            { "category": "Graphics", "label": "Quality Preset", "value": "Balanced / Exquisite Textures" },
+            { "category": "Frame Rate", "label": "FPS Target", "value": "Ultra (60–90 FPS)" },
+            { "category": "Visibility", "label": "Anti-Aliasing / Fog", "value": "AA ON • Low Volumetric Fog" },
+            { "category": "Camera", "label": "Field of View", "value": "88 FOV (Larger Distant Targets)" },
+            { "category": "Audio", "label": "Footstep Focus", "value": "High-Frequency Boost • HRTF ON" },
+            { "category": "HUD", "label": "Visual Sound Radar", "value": "Enabled (High Contrast)" }
+          ]
+        },
+        {
+          "id": "df_p_cool_endurance",
+          "name": "Cool-Run 60 FPS Raid Endurance",
+          "roleTag": "THERMAL STABILITY",
+          "summary": "Thermal-safe 60 FPS lock eliminating screen dimming and late-raid frame stutters on mid/budget phones.",
+          "weights": [0.70, 0.34, 0.97, 0.96],
+          "whyThisWorks": "Capping at 60 FPS on Smooth graphics cuts power draw nearly in half compared to 120 FPS, keeping battery temps cool so your device never throttles mid-extraction.",
+          "proTip": "Close background apps and toggle off 5G dual-channel boost if your Wi-Fi is stable — dual-radio mode adds significant extra heat.",
+          "shareCodeLabel": "Delta Force Perf Profile",
+          "shareCode": "DF-PERF-SMOOTH-60FPS-COOLRUN-LOWHEAT",
+          "settings": [
+            { "category": "Graphics", "label": "Quality Preset", "value": "Smooth / Low" },
+            { "category": "Frame Rate", "label": "FPS Target", "value": "High (Stable 60 FPS)" },
+            { "category": "Visibility", "label": "Post-Processing", "value": "All OFF (No AA / No Shadows)" },
+            { "category": "Camera", "label": "Field of View", "value": "85 FOV (Minimal Overdraw)" },
+            { "category": "Audio", "label": "Tactical Mix", "value": "SFX 100% • Ambient 10% • Music 0%" },
+            { "category": "Thermals", "label": "Adaptive Perf", "value": "Auto-Adjust Graphics: ON" }
+          ]
+        },
+        {
+          "id": "df_p_showcase_hd",
+          "name": "Flagship HD Creator 60 FPS",
+          "roleTag": "HIGH FIDELITY",
+          "summary": "Crisp textures, ambient lighting, and clean anti-aliasing tuned for showcase gameplay and recording.",
+          "weights": [0.54, 0.96, 0.44, 0.38],
+          "whyThisWorks": "Locking 60 FPS frees ample GPU budget for High textures and subtle shadows without erratic frame-time spikes during screen capture.",
+          "proTip": "Keep Motion Blur OFF even in HD mode so fast flicks look sharp rather than smeared in 60fps video exports.",
+          "shareCodeLabel": "Delta Force Perf Profile",
+          "shareCode": "DF-PERF-HD-60FPS-AAON-BLUROFF-CREATOR",
+          "settings": [
+            { "category": "Graphics", "label": "Quality Preset", "value": "HD / Ultimate Textures" },
+            { "category": "Frame Rate", "label": "FPS Target", "value": "High (Locked 60 FPS)" },
+            { "category": "Visibility", "label": "AA / Motion Blur", "value": "AA ON • Motion Blur OFF" },
+            { "category": "Camera", "label": "Field of View", "value": "92 FOV" },
+            { "category": "Audio", "label": "Mix", "value": "Spatial HRTF ON • Music 20%" },
+            { "category": "Capture", "label": "Bitrate Tip", "value": "Record at 1080p60 (16+ Mbps)" }
+          ]
+        }
+      ]
+    }
+  ]
+}

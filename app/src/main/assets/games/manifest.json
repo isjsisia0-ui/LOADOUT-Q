@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "games": [
+    "cod_mobile.json",
+    "delta_force.json",
+    "pubg_mobile.json",
+    "cod_warzone.json"
+  ]
+}

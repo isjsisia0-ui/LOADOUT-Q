@@ -1,0 +1,565 @@
+{
+  "id": "cod_mobile",
+  "name": "Call of Duty: Mobile",
+  "shortName": "COD: Mobile",
+  "genre": "Tactical Mobile FPS",
+  "platform": "Android / iOS",
+  "tagline": "Fast-paced Multiplayer & Ranked Search/Hardpoint optimization",
+  "bannerKey": "codm",
+  "datasetTier": "Full Meta Dataset",
+  "accentHex": "#FFB020",
+  "pillars": [
+    {
+      "type": "weapon",
+      "title": "Weapon Optimization",
+      "subtitle": "Gunsmith builds, TTK synergy, attachment trade-offs & loadout codes",
+      "focusTag": "GUNSMITH",
+      "dimensions": ["Aggression", "Range Control", "Mobility", "Precision"],
+      "dimensionWeights": [1.2, 1.1, 1.0, 1.1],
+      "coachQuickPrompts": [
+        "Best counter-attachments if enemies rush with SMGs?",
+        "How should I adjust this build for Search & Destroy?",
+        "What 5-minute Practice Range recoil drill fits this gun?"
+      ],
+      "questions": [
+        {
+          "id": "codm_w_q1",
+          "prompt": "Where do you win most of your gunfights?",
+          "contextHint": "Defines optimal damage range drop-off and barrel/muzzle pairing.",
+          "options": [
+            { "id": "a", "label": "Point-Blank Breaches (0–12m)", "detail": "Sliding into hardpoints, tight doorways, and hip-fire duels", "weights": [0.95, 0.15, 0.95, 0.35] },
+            { "id": "b", "label": "Flex Mid-Close Lanes (12–28m)", "detail": "Aggressive entry with enough stability to challenge head-glitches", "weights": [0.75, 0.58, 0.72, 0.65] },
+            { "id": "c", "label": "Mid-Long Power Angles (28–45m)", "detail": "Holding crosses, anchoring spawns, and beaming rotators", "weights": [0.35, 0.88, 0.38, 0.85] },
+            { "id": "d", "label": "Cross-Map Pickoffs (40m+)", "detail": "One-shot eliminations and locking down sniper lanes", "weights": [0.22, 0.98, 0.30, 0.98] }
+          ]
+        },
+        {
+          "id": "codm_w_q2",
+          "prompt": "How do you handle gunfight movement?",
+          "contextHint": "Balances ADS Movement Speed against Hit Flinch and Bullet Spread.",
+          "options": [
+            { "id": "a", "label": "Constant Slide-Cancel & Jump-Shot", "detail": "Maximum sprint-to-fire and strafe velocity above all else", "weights": [0.92, 0.20, 0.96, 0.40] },
+            { "id": "b", "label": "Reactive Strafe & Pre-Aim", "detail": "Fluid ADS strafing while keeping horizontal recoil tight", "weights": [0.68, 0.60, 0.70, 0.72] },
+            { "id": "c", "label": "Disciplined Head-Glitch Anchor", "detail": "Minimal movement penalty, maximum bullet spread accuracy", "weights": [0.28, 0.90, 0.30, 0.88] },
+            { "id": "d", "label": "Quick-Peek & Re-Center", "detail": "Fast ADS snap into single lethal shot, then reposition", "weights": [0.42, 0.86, 0.52, 0.96] }
+          ]
+        },
+        {
+          "id": "codm_w_q3",
+          "prompt": "What matters most in your recoil and magazine feel?",
+          "contextHint": "Determines underbarrel, rear grip, and ammo conversion choices.",
+          "options": [
+            { "id": "a", "label": "Blistering Fire Rate & Raw TTK", "detail": "I can pull down hard on recoil if enemies drop instantly", "weights": [0.95, 0.28, 0.88, 0.45] },
+            { "id": "b", "label": "Clean Beam with Deep Mag", "detail": "Multi-kill capability with forgiving recoil across ranges", "weights": [0.65, 0.68, 0.62, 0.72] },
+            { "id": "c", "label": "Heavy Per-Bullet Punch", "detail": "3-tap consistency with tight vertical kick and strong flinch resistance", "weights": [0.38, 0.88, 0.40, 0.90] },
+            { "id": "d", "label": "Zero-Mistake First Shot", "detail": "Instant ADS speed and crisp center-mass precision", "weights": [0.30, 0.95, 0.42, 0.98] }
+          ]
+        },
+        {
+          "id": "codm_w_q4",
+          "prompt": "What is your primary role in Ranked matches?",
+          "contextHint": "Tunes suppressor stealth, mobility perks, and objective tempo.",
+          "options": [
+            { "id": "a", "label": "Entry Slayer / Hill Breaker", "detail": "First through the door, trading fast and breaking setups", "weights": [0.95, 0.22, 0.92, 0.42] },
+            { "id": "b", "label": "Flex Roamer / Cut-Off", "detail": "Adapting between aggressive flanks and mid-map control", "weights": [0.72, 0.62, 0.74, 0.68] },
+            { "id": "c", "label": "Main AR Anchor", "detail": "Securing spawns, watching lanes, and shutting down pushes", "weights": [0.30, 0.92, 0.35, 0.88] },
+            { "id": "d", "label": "S&D Pick Specialist", "detail": "Opening rounds with decisive long-range picks", "weights": [0.28, 0.96, 0.45, 0.96] }
+          ]
+        }
+      ],
+      "presets": [
+        {
+          "id": "codm_w_fennec_breach",
+          "name": "Fennec — Apex Hill Breaker",
+          "roleTag": "CQC ENTRY SMG",
+          "summary": "Hyper-mobile suppressed close-quarters shredder built for relentless slide-peeks and sub-15m dominance.",
+          "weights": [0.95, 0.20, 0.95, 0.40],
+          "whyThisWorks": "Monolithic Suppressor offsets the Fennec's short base range while keeping you off the minimap during flanks. Extended Light Barrel + Extended Mag A let you chain 2–3 close-range kills per reload without losing sprint-to-fire explosiveness.",
+          "proTip": "Pre-hipfire the first 4 rounds while transitioning into ADS on corners — Fennec's 1111 RPM melts before enemies finish their ADS animation.",
+          "shareCodeLabel": "CODM Gunsmith Share Code",
+          "shareCode": "Fennec-1C2C4A8B9C",
+          "settings": [
+            { "category": "Weapon", "label": "Primary", "value": "Fennec (SMG)" },
+            { "category": "Muzzle", "label": "Suppressor", "value": "Monolithic Suppressor" },
+            { "category": "Barrel", "label": "Range & Control", "value": "MIP Extended Light Barrel" },
+            { "category": "Stock", "label": "Mobility", "value": "Steady Stock" },
+            { "category": "Ammunition", "label": "Magazine", "value": "Extended Mag A" },
+            { "category": "Rear Grip", "label": "Handling", "value": "Granulated Grip Tape" },
+            { "category": "Perks", "label": "Red / Green / Blue", "value": "Lightweight • Quick Fix • Dead Silence" }
+          ]
+        },
+        {
+          "id": "codm_w_bp50_flex",
+          "name": "BP50 — Ranked Flex Shredder",
+          "roleTag": "FLEX ASSAULT",
+          "summary": "High-RPM hybrid rifle bridging SMG handling with consistent mid-range laser accuracy.",
+          "weights": [0.76, 0.62, 0.74, 0.68],
+          "whyThisWorks": "Maxim Silencer and Leroy Rapid Barrel preserve the BP50's blistering fire rate while extending its competitive 4–5 shot kill window. The 60 Round Drum compensates for rapid ammo burn in chaotic Hardpoint hills.",
+          "proTip": "Aim upper chest and let the slight vertical climb naturally finish headshots at 18–25 meters.",
+          "shareCodeLabel": "CODM Gunsmith Share Code",
+          "shareCode": "BP50-1A2B4C8D9A",
+          "settings": [
+            { "category": "Weapon", "label": "Primary", "value": "BP50 (Assault Rifle)" },
+            { "category": "Muzzle", "label": "Suppressor", "value": "Maxim Silencer" },
+            { "category": "Barrel", "label": "Fire Rate & Range", "value": "Mauser Rapid Barrel" },
+            { "category": "Stock", "label": "ADS Mobility", "value": "Removed Stock" },
+            { "category": "Ammunition", "label": "Capacity", "value": "60 Round Drum" },
+            { "category": "Rear Grip", "label": "Accuracy", "value": "Stippled Grip Tape" },
+            { "category": "Perks", "label": "Red / Green / Blue", "value": "Skulker • Gung-Ho • Hardline" }
+          ]
+        },
+        {
+          "id": "codm_w_drh_anchor",
+          "name": "DR-H — OTM Power Anchor",
+          "roleTag": "MAIN AR ANCHOR",
+          "summary": "Lethal 3-tap mid-to-long range assault rifle engineered for head-glitches, lane control, and minimal hit flinch.",
+          "weights": [0.34, 0.90, 0.36, 0.88],
+          "whyThisWorks": "The 25 Round OTM Mag unlocks DR-H's signature upper-chest 3-shot kill multiplier. Pairing OWC Ranger Barrel with Tactical Suppressor and Granulated Grip eliminates Bullet Spread deviation so every tap lands cleanly on distant head-glitches.",
+          "proTip": "Pre-aim common rotation lanes rather than sprint-challenging SMGs inside 10m; your 3-tap TTK punishes anyone crossing open ground.",
+          "shareCodeLabel": "CODM Gunsmith Share Code",
+          "shareCode": "DR-H-1B2A4D8B9A",
+          "settings": [
+            { "category": "Weapon", "label": "Primary", "value": "DR-H (Assault Rifle)" },
+            { "category": "Muzzle", "label": "Stealth", "value": "Tactical Suppressor" },
+            { "category": "Barrel", "label": "Range & BSA", "value": "OWC Ranger Barrel" },
+            { "category": "Stock", "label": "Strafe & ADS", "value": "No Stock" },
+            { "category": "Ammunition", "label": "Damage Mag", "value": "25 Round OTM Mag" },
+            { "category": "Rear Grip", "label": "Spread Accuracy", "value": "Granulated Grip Tape" },
+            { "category": "Perks", "label": "Red / Green / Blue", "value": "Flak Jacket • Toughness • Dead Silence" }
+          ]
+        },
+        {
+          "id": "codm_w_dlq_sniper",
+          "name": "DL Q33 — Precision Quickscope",
+          "roleTag": "SNIPER PICK SPECIALIST",
+          "summary": "Maximum ADS speed bolt-action sniper tuned for aggressive S&D picks and lethal upper-body one-shots.",
+          "weights": [0.30, 0.96, 0.42, 0.97],
+          "whyThisWorks": "Stacking MIP Light, YKM Combat Stock, and OWC Laser - Tactical brings scope-in time to its fastest viable breakpoint without sacrificing DL Q33's forgiving lethal hitbox. FMJ lets you wallbang wooden bomb-site cover.",
+          "proTip": "Center your crosshair dot on enemy chest level before tapping ADS — half of quickscoping is pre-centering before the scope even opens.",
+          "shareCodeLabel": "CODM Gunsmith Share Code",
+          "shareCode": "DLQ33-2B4C6A7B8A",
+          "settings": [
+            { "category": "Weapon", "label": "Primary", "value": "DL Q33 (Sniper Rifle)" },
+            { "category": "Barrel", "label": "ADS Speed", "value": "MIP Light" },
+            { "category": "Stock", "label": "ADS Speed", "value": "YKM Combat Stock" },
+            { "category": "Laser", "label": "ADS & Sprint-Fire", "value": "OWC Laser - Tactical" },
+            { "category": "Ammunition", "label": "Sustain", "value": "Extended Mag A" },
+            { "category": "Perk", "label": "Penetration", "value": "FMJ" },
+            { "category": "Perks", "label": "Red / Green / Blue", "value": "Agile • Amped • Dead Silence" }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "hud",
+      "title": "HUD Optimization",
+      "subtitle": "Finger claw ergonomics, ADS/Hipfire split, opacity & layout codes",
+      "focusTag": "ERGONOMICS",
+      "dimensions": ["Finger Complexity", "Movement Tech", "Screen Clarity", "Rapid ADS Split"],
+      "dimensionWeights": [1.3, 1.1, 0.9, 1.1],
+      "coachQuickPrompts": [
+        "How do I build muscle memory for this claw HUD in 3 days?",
+        "Where should I place Tactical/Lethal grenades for faster throws?",
+        "Should I use Hold-to-ADS or Hybrid-ADS with this layout?"
+      ],
+      "questions": [
+        {
+          "id": "codm_h_q1",
+          "prompt": "How many fingers are you comfortable using on screen?",
+          "contextHint": "Sets primary fire, ADS, and movement button clusters.",
+          "options": [
+            { "id": "a", "label": "2 Fingers (Thumbs Only)", "detail": "Relaxed handheld grip with zero hand strain", "weights": [0.15, 0.28, 0.85, 0.25] },
+            { "id": "b", "label": "3-Finger Hybrid", "detail": "Left index dedicated to firing while thumbs steer & aim", "weights": [0.50, 0.58, 0.72, 0.60] },
+            { "id": "c", "label": "4-Finger Claw", "detail": "Both index fingers active for independent fire, ADS, and movement", "weights": [0.82, 0.88, 0.62, 0.90] },
+            { "id": "d", "label": "5-Finger Competitive Claw", "detail": "Dedicated finger for slide/jump/prone without lifting aim thumb", "weights": [0.98, 0.98, 0.52, 0.96] }
+          ]
+        },
+        {
+          "id": "codm_h_q2",
+          "prompt": "How intensively do you use movement mechanics?",
+          "contextHint": "Places crouch/slide, jump, and prone buttons for zero thumb interruption.",
+          "options": [
+            { "id": "a", "label": "Basic Strafe & Cover", "detail": "Clean aim focus without spam-sliding", "weights": [0.20, 0.20, 0.90, 0.30] },
+            { "id": "b", "label": "Tactical Slide-Peeks", "detail": "Sliding around corners and occasional drop-shots", "weights": [0.55, 0.62, 0.72, 0.65] },
+            { "id": "c", "label": "Non-Stop Slide-Cancel & Jump-Shot", "detail": "Breaking enemy cameras every single engagement", "weights": [0.85, 0.94, 0.58, 0.88] },
+            { "id": "d", "label": "Pro Tournament Movement", "detail": "Simultaneous jump, drop-shot, and instant scope-in", "weights": [0.96, 0.98, 0.50, 0.95] }
+          ]
+        },
+        {
+          "id": "codm_h_q3",
+          "prompt": "How do you prefer to fire and aim down sights?",
+          "contextHint": "Configures 1-Tap ADS vs. Separate Hipfire + Hold-to-ADS control.",
+          "options": [
+            { "id": "a", "label": "1-Tap ADS Auto-Fire Simplicity", "detail": "Single button starts ADS and fires simultaneously", "weights": [0.18, 0.28, 0.86, 0.18] },
+            { "id": "b", "label": "Separate Hipfire + Tap ADS", "detail": "Hipfire on left index, toggle ADS on right side", "weights": [0.52, 0.60, 0.74, 0.64] },
+            { "id": "c", "label": "Hold-to-ADS + Dedicated Hipfire", "detail": "Instant ADS release to regain full sprint speed", "weights": [0.84, 0.86, 0.65, 0.95] },
+            { "id": "d", "label": "Sniping / Hybrid Quick-Cancel", "detail": "Independent ADS, fire, and weapon-swap cancel fingers", "weights": [0.95, 0.92, 0.56, 0.98] }
+          ]
+        },
+        {
+          "id": "codm_h_q4",
+          "prompt": "How much visual HUD clutter can you tolerate?",
+          "contextHint": "Controls button opacity, minimap anchor, and screen real estate.",
+          "options": [
+            { "id": "a", "label": "Ultra-Clean Peripheral Vision", "detail": "Low opacity (20–30%), tucked icons, wide open center", "weights": [0.35, 0.40, 0.96, 0.45] },
+            { "id": "b", "label": "Balanced Tactical Visibility", "detail": "40% opacity with central top minimap for fast glance reads", "weights": [0.60, 0.65, 0.78, 0.70] },
+            { "id": "c", "label": "High-Contrast Action Clusters", "detail": "Slightly larger clustered claw buttons for zero mis-taps", "weights": [0.84, 0.85, 0.58, 0.88] },
+            { "id": "d", "label": "Minimalist Pro Ghost HUD", "detail": "15% ghost opacity relying purely on muscle memory", "weights": [0.94, 0.92, 0.82, 0.94] }
+          ]
+        }
+      ],
+      "presets": [
+        {
+          "id": "codm_h_2thumb",
+          "name": "2-Finger Precision Thumbs",
+          "roleTag": "CLEAN HANDHELD",
+          "summary": "Zero-cramp ergonomic layout maximizing center-screen visibility with smart 1-Tap ADS and tucked crouch/jump arc.",
+          "weights": [0.18, 0.26, 0.90, 0.25],
+          "whyThisWorks": "By placing Crouch/Slide and Jump in a tight thumb arc right beside the Fire button and keeping button opacity at 32%, you avoid accidental screen drags while preserving full peripheral vision for spotting flanks.",
+          "proTip": "Enable 'Always Sprint' with a 72% joystick sensitivity threshold so your left thumb never fights to trigger tactical sprint.",
+          "shareCodeLabel": "CODM HUD Layout Code",
+          "shareCode": "7384-2190-4412-9081-202",
+          "settings": [
+            { "category": "Grip", "label": "Finger Scheme", "value": "2-Finger Thumbs" },
+            { "category": "Fire Mode", "label": "ADS Behavior", "value": "1-Tap ADS + Right Hipfire" },
+            { "category": "Opacity", "label": "Combat Buttons", "value": "32% Opacity / 118% Scale" },
+            { "category": "Minimap", "label": "Position", "value": "Top-Center Left (115% Scale)" },
+            { "category": "Movement", "label": "Slide Hint", "value": "Tap Crouch While Sprinting" },
+            { "category": "Control", "label": "Right Fire Perspective", "value": "Fixed R-Fire Button: ON" }
+          ]
+        },
+        {
+          "id": "codm_h_3hybrid",
+          "name": "3-Finger Strike Hybrid",
+          "roleTag": "BALANCED CLAW",
+          "summary": "Left-index hipfire frees your right thumb for continuous aim tracking and smooth slide-peeking.",
+          "weights": [0.52, 0.60, 0.74, 0.62],
+          "whyThisWorks": "Moving Fire to top-left index removes the biggest bottleneck of thumb play: aiming and shooting simultaneously. Your right thumb stays glued to camera control and quick ADS taps.",
+          "proTip": "Hide the duplicate right-side Fire button or shrink it to 50% so you never accidentally spin your camera mid-spray.",
+          "shareCodeLabel": "CODM HUD Layout Code",
+          "shareCode": "7384-5521-8830-1944-303",
+          "settings": [
+            { "category": "Grip", "label": "Finger Scheme", "value": "3-Finger (Left Index Fire)" },
+            { "category": "Fire Mode", "label": "ADS Behavior", "value": "Tap to ADS + Top-Left Hipfire" },
+            { "category": "Top-Left", "label": "Index Zone", "value": "Hipfire (145% Scale, 40% Opacity)" },
+            { "category": "Bottom-Right", "label": "Thumb Zone", "value": "ADS, Slide, Jump Arc" },
+            { "category": "Minimap", "label": "Position", "value": "Top Center (110% Scale)" },
+            { "category": "Control", "label": "ADS Rotation", "value": "Allow ADS Button Rotation: ON" }
+          ]
+        },
+        {
+          "id": "codm_h_4claw",
+          "name": "4-Finger Ranked Claw Pro",
+          "roleTag": "COMPETITIVE 4-CLAW",
+          "summary": "Tournament-standard dual-index split separating Fire (left index) and Hold-ADS/Movement (right index) for zero-delay camera breaks.",
+          "weights": [0.84, 0.88, 0.65, 0.92],
+          "whyThisWorks": "Decoupling ADS and Slide/Jump onto your right index lets your right thumb track targets uninterrupted through every jump-shot and slide-cancel. Hold-to-ADS snaps you back to full sprint speed the millisecond you lift.",
+          "proTip": "Enable 'Tap and Hold to ADS' and turn OFF 'ADS Button for Rotation' so right-index presses never jitter your crosshair.",
+          "shareCodeLabel": "CODM HUD Layout Code",
+          "shareCode": "7384-9047-6128-3375-404",
+          "settings": [
+            { "category": "Grip", "label": "Finger Scheme", "value": "4-Finger Full Claw" },
+            { "category": "Fire Mode", "label": "ADS Behavior", "value": "Tap and Hold to ADS" },
+            { "category": "Top-Left", "label": "Left Index", "value": "Hipfire (155%) + Reload + Tactical" },
+            { "category": "Top-Right", "label": "Right Index", "value": "ADS (145%) + Crouch/Slide + Jump" },
+            { "category": "Opacity", "label": "Ghost Profile", "value": "25% Opacity (Clean Center)" },
+            { "category": "Control", "label": "ADS Rotation", "value": "ADS Button Rotation: OFF" }
+          ]
+        },
+        {
+          "id": "codm_h_5claw",
+          "name": "5-Finger Esports Ghost HUD",
+          "roleTag": "PRO 5-CLAW",
+          "summary": "Ultra-minimalist 5-finger layout giving instant simultaneous Fire, Hold-ADS, Slide, Prone, and Quick-Switch sniper cancels.",
+          "weights": [0.97, 0.97, 0.72, 0.97],
+          "whyThisWorks": "Assigning left middle finger to Slide/Prone and left index to Fire removes all finger travel from your right hand, enabling frame-perfect drop-shots and sniper swap-cancels while keeping 18% ghost opacity.",
+          "proTip": "Place the Quick Weapon Switch icon directly adjacent to your right index ADS key for instant DL Q33/melee swap cancels.",
+          "shareCodeLabel": "CODM HUD Layout Code",
+          "shareCode": "7384-9981-4025-7712-505",
+          "settings": [
+            { "category": "Grip", "label": "Finger Scheme", "value": "5-Finger Claw (3L + 2R)" },
+            { "category": "Fire Mode", "label": "ADS Behavior", "value": "Tap and Hold to ADS (Instant)" },
+            { "category": "Left Hand", "label": "Index + Middle", "value": "Fire (Index) • Slide/Prone (Middle)" },
+            { "category": "Right Hand", "label": "Index + Thumb", "value": "ADS + Jump + Swap (Index) • Pure Aim (Thumb)" },
+            { "category": "Opacity", "label": "Ghost Profile", "value": "18% Ghost Opacity" },
+            { "category": "Control", "label": "Quick Weapon Switch", "value": "Enabled (130% Scale)" }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "sensitivity",
+      "title": "Accuracy & Sensitivity",
+      "subtitle": "Camera curves, ADS tracking, Gyroscope tuning & sensitivity codes",
+      "focusTag": "AIM TELEMETRY",
+      "dimensions": ["Flick Speed", "Tracking Stability", "Gyro Reliance", "Close-Range Snap"],
+      "dimensionWeights": [1.1, 1.2, 1.3, 1.0],
+      "coachQuickPrompts": [
+        "How do I calibrate my 180-degree swipe distance in Practice Range?",
+        "My red-dot aim overshoots slightly — which slider should I drop first?",
+        "How should I warm up Gyro micro-tracking before Ranked?"
+      ],
+      "questions": [
+        {
+          "id": "codm_s_q1",
+          "prompt": "Do you play with Gyroscope enabled?",
+          "contextHint": "Balances thumb touch sensitivity against physical tilt micro-corrections.",
+          "options": [
+            { "id": "a", "label": "Gyro OFF (Pure Touch)", "detail": "100% thumb control for recoil and tracking", "weights": [0.65, 0.72, 0.05, 0.65] },
+            { "id": "b", "label": "Gyro While ADS Only", "detail": "Touch for camera turns, subtle gyro tilt to beam while scoped", "weights": [0.58, 0.85, 0.55, 0.58] },
+            { "id": "c", "label": "Full Gyroscope Always ON", "detail": "Aggressive tilt recoil control and rapid target transfers", "weights": [0.85, 0.82, 0.96, 0.88] },
+            { "id": "d", "label": "Low-Sens Precision Touch", "detail": "Slow, deliberate thumb tracking with zero accidental jitter", "weights": [0.32, 0.96, 0.12, 0.35] }
+          ]
+        },
+        {
+          "id": "codm_s_q2",
+          "prompt": "What is your biggest aiming frustration right now?",
+          "contextHint": "Pinpoints whether you need tighter ADS damping or faster rotation curve.",
+          "options": [
+            { "id": "a", "label": "Too slow turning on flankers", "detail": "Struggling to snap 180° when shot from behind", "weights": [0.95, 0.45, 0.55, 0.95] },
+            { "id": "b", "label": "Overshooting long-range targets", "detail": "Crosshair skips past heads on mid-long gunfights", "weights": [0.35, 0.95, 0.35, 0.38] },
+            { "id": "c", "label": "Losing tracking during recoil sprays", "detail": "Strafe + vertical pull feels inconsistent mid-mag", "weights": [0.58, 0.88, 0.72, 0.60] },
+            { "id": "d", "label": "Inconsistent flick timing on snipers", "detail": "Need predictable muscle memory on every swipe", "weights": [0.82, 0.78, 0.48, 0.78] }
+          ]
+        },
+        {
+          "id": "codm_s_q3",
+          "prompt": "How do you swipe on the right side of your screen?",
+          "contextHint": "Selects Fixed Speed vs. Speed Acceleration rotation curve.",
+          "options": [
+            { "id": "a", "label": "Short, explosive micro-flicks", "detail": "High-speed wrist/thumb bursts in tight spaces", "weights": [0.94, 0.48, 0.65, 0.94] },
+            { "id": "b", "label": "Consistent uniform swipes", "detail": "Same finger distance should always turn the exact same angle", "weights": [0.68, 0.86, 0.52, 0.68] },
+            { "id": "c", "label": "Long, calm tracking sweeps", "detail": "Smooth horizontal glides following moving targets", "weights": [0.36, 0.96, 0.30, 0.40] },
+            { "id": "d", "label": "Thumb turns + Gyro spray control", "detail": "Coarse thumb aim finished by wrist tilt", "weights": [0.76, 0.84, 0.95, 0.80] }
+          ]
+        },
+        {
+          "id": "codm_s_q4",
+          "prompt": "What gunfight pace do you optimize for?",
+          "contextHint": "Calibrates Standard vs. Firing sensitivity ratio.",
+          "options": [
+            { "id": "a", "label": "Hyper-Aggressive SMG / Shotgun", "detail": "Instant 180° turns and tight hip-fire camera tracking", "weights": [0.96, 0.45, 0.60, 0.96] },
+            { "id": "b", "label": "All-Around Ranked Flex", "detail": "Clean AR sprays plus reactive close-range snaps", "weights": [0.68, 0.82, 0.55, 0.70] },
+            { "id": "c", "label": "Long-Range AR / Anchor Laser", "detail": "Rock-steady crosshair stability at 30m+", "weights": [0.35, 0.96, 0.35, 0.38] },
+            { "id": "d", "label": "High-Speed Gyro Flick Master", "detail": "Seamless transfer between close and mid targets via gyro", "weights": [0.86, 0.84, 0.96, 0.88] }
+          ]
+        }
+      ],
+      "presets": [
+        {
+          "id": "codm_s_fixed_laser",
+          "name": "Fixed-Speed Beam Precision",
+          "roleTag": "PURE TOUCH STABILITY",
+          "summary": "Low-to-medium Fixed Speed curve eliminating acceleration variance for dead-accurate mid-to-long AR tracking.",
+          "weights": [0.38, 0.95, 0.10, 0.42],
+          "whyThisWorks": "Fixed Speed guarantees 1cm of thumb travel always rotates the exact same degrees regardless of swipe velocity, stopping mid-fight overshoots. Lower Red-Dot Firing sensitivity acts like built-in stabilization on head-glitches.",
+          "proTip": "Match your Camera and Firing sensitivities closely (within 10 points) so your aim speed never jerks the instant you pull the trigger.",
+          "shareCodeLabel": "CODM Sensitivity Code",
+          "shareCode": "7384-1092-3341-8802-114",
+          "settings": [
+            { "category": "Rotation", "label": "Mode", "value": "Fixed Speed (0 Accel)" },
+            { "category": "Camera", "label": "Standard / ADS", "value": "88 / 108" },
+            { "category": "Camera", "label": "Tactical / Sniper", "value": "120 / 74" },
+            { "category": "Firing", "label": "Standard / ADS", "value": "85 / 104" },
+            { "category": "Gyroscope", "label": "Mode", "value": "OFF (Pure Touch)" },
+            { "category": "Sync", "label": "Sensitivity Switch", "value": "Switch While Opening ADS" }
+          ]
+        },
+        {
+          "id": "codm_s_ads_gyro_hybrid",
+          "name": "ADS-Gyro Hybrid Control",
+          "roleTag": "HYBRID PRECISION",
+          "summary": "Balanced Fixed Speed thumb turns paired with subtle ADS-only Gyroscope for effortless vertical recoil dampening.",
+          "weights": [0.62, 0.86, 0.58, 0.64],
+          "whyThisWorks": "Keeping Gyro active only while scoped prevents hip-fire screen shake while giving you razor-sharp wrist micro-adjustments to track strafing opponents and cancel vertical gun kick.",
+          "proTip": "Tilt downward smoothly with your wrists rather than dragging your thumb off the bottom bezel during extended 40-round sprays.",
+          "shareCodeLabel": "CODM Sensitivity Code",
+          "shareCode": "7384-4418-2910-6653-227",
+          "settings": [
+            { "category": "Rotation", "label": "Mode", "value": "Fixed Speed" },
+            { "category": "Camera", "label": "Standard / ADS", "value": "105 / 128" },
+            { "category": "Firing", "label": "Standard / ADS", "value": "102 / 122" },
+            { "category": "Gyroscope", "label": "Mode", "value": "While ADS Only" },
+            { "category": "Gyro ADS", "label": "ADS / Red Dot / Sniper", "value": "115 / 110 / 78" },
+            { "category": "Sync", "label": "Link Sensitivity", "value": "Linked with Resolution: ON" }
+          ]
+        },
+        {
+          "id": "codm_s_high_flick",
+          "name": "High-Speed CQC Snap Curve",
+          "roleTag": "SMG & SNIPER FLICK",
+          "summary": "Fast responsive touch curve with mild Speed Acceleration for instant 180° turns and aggressive slide-flicks.",
+          "weights": [0.94, 0.48, 0.25, 0.95],
+          "whyThisWorks": "A 138 Standard Camera base with light Speed Acceleration (115) gives you effortless 180° turnarounds in tight Hardpoints while keeping slow thumb micro-movements controllable.",
+          "proTip": "Keep Sniper Scope Firing sensitivity near 92 so aggressive quickscope flicks feel crisp without spinning past targets.",
+          "shareCodeLabel": "CODM Sensitivity Code",
+          "shareCode": "7384-7750-9104-4219-339",
+          "settings": [
+            { "category": "Rotation", "label": "Mode", "value": "Speed Acceleration (Value: 115)" },
+            { "category": "Camera", "label": "Standard / ADS", "value": "138 / 155" },
+            { "category": "Camera", "label": "Sniper Scope", "value": "94" },
+            { "category": "Firing", "label": "Standard / ADS", "value": "134 / 148" },
+            { "category": "Gyroscope", "label": "Mode", "value": "OFF (Optional 65 ADS)" },
+            { "category": "Sync", "label": "Sensitivity Switch", "value": "Gradual Switch While ADS" }
+          ]
+        },
+        {
+          "id": "codm_s_full_gyro_pro",
+          "name": "Full-Gyro Esports Telemetry",
+          "roleTag": "PRO FULL GYRO",
+          "summary": "High-authority Always-ON Gyroscope tuned for pro-level target switching, zero-recoil beaming, and close-range tracking.",
+          "weights": [0.86, 0.84, 0.96, 0.88],
+          "whyThisWorks": "High Standard Gyro (215) and Firing ADS Gyro (235) offload 80% of recoil compensation and target tracking to your wrists, leaving your right thumb free exclusively for coarse 90°–180° centering.",
+          "proTip": "Rest your elbows lightly on a desk or chair armrests during Ranked sessions to anchor gyro horizon stability.",
+          "shareCodeLabel": "CODM Sensitivity Code",
+          "shareCode": "7384-8829-5501-9940-448",
+          "settings": [
+            { "category": "Rotation", "label": "Mode", "value": "Fixed Speed" },
+            { "category": "Touch Camera", "label": "Standard / ADS", "value": "118 / 132" },
+            { "category": "Gyroscope", "label": "Mode", "value": "Always ON" },
+            { "category": "Gyro Camera", "label": "Standard / ADS / Sniper", "value": "215 / 225 / 115" },
+            { "category": "Gyro Firing", "label": "Standard / ADS / Sniper", "value": "220 / 235 / 120" },
+            { "category": "Sync", "label": "FOV Sync", "value": "Camera FOV 75 + Sync ADS FOV ON" }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "performance",
+      "title": "Performance Optimization",
+      "subtitle": "Frame rate locks, thermal headroom, FOV & audio footstep clarity",
+      "focusTag": "FPS & THERMALS",
+      "dimensions": ["Frame Priority", "Visual Clarity", "Thermal Headroom", "Battery Endurance"],
+      "dimensionWeights": [1.3, 1.0, 1.1, 0.9],
+      "coachQuickPrompts": [
+        "Why does my FPS dip in final Hardpoint hills and how do I stop it?",
+        "Should I enable Sync ADS FOV to Field of View on a 6.5-inch phone?",
+        "Best Shader Preload & audio settings for loud footsteps?"
+      ],
+      "questions": [
+        {
+          "id": "codm_p_q1",
+          "prompt": "What hardware class are you playing on?",
+          "contextHint": "Sets realistic frame rate ceiling and GPU shader overhead.",
+          "options": [
+            { "id": "a", "label": "Flagship / Gaming Phone (90–120Hz)", "detail": "Snapdragon 8 Gen 2/3/Elite or high-refresh gaming tablet", "weights": [0.96, 0.65, 0.72, 0.45] },
+            { "id": "b", "label": "Upper Mid-Range (60–90Hz)", "detail": "Smooth 60–90 FPS but warms up after 30 minutes", "weights": [0.80, 0.55, 0.85, 0.68] },
+            { "id": "c", "label": "Budget / Older Device (60Hz)", "detail": "Needs leanest GPU load to prevent micro-stutters", "weights": [0.75, 0.30, 0.95, 0.92] },
+            { "id": "d", "label": "Visual Showcase / Content Capture", "detail": "Recording gameplay with crisp shadows & textures", "weights": [0.55, 0.96, 0.42, 0.35] }
+          ]
+        },
+        {
+          "id": "codm_p_q2",
+          "prompt": "How long are your typical Ranked sessions?",
+          "contextHint": "Controls thermal throttling margin and battery draw.",
+          "options": [
+            { "id": "a", "label": "Short Burst (1–3 Matches)", "detail": "Push peak FPS immediately, thermal soak is minimal", "weights": [0.95, 0.70, 0.45, 0.35] },
+            { "id": "b", "label": "Standard Grind (45–90 mins)", "detail": "Must stay locked without dimming screen brightness", "weights": [0.84, 0.50, 0.86, 0.70] },
+            { "id": "c", "label": "Marathon Ranked (2+ Hours)", "detail": "Zero thermal throttling and extended battery endurance", "weights": [0.72, 0.32, 0.96, 0.96] },
+            { "id": "d", "label": "High-Res Casual / Clips", "detail": "Prioritize crisp lighting and clean visual fidelity", "weights": [0.52, 0.95, 0.48, 0.42] }
+          ]
+        },
+        {
+          "id": "codm_p_q3",
+          "prompt": "What bothers you most in heated firefights?",
+          "contextHint": "Tunes Anti-Aliasing, Depth of Field, Ragdoll, and Real-Time Shadows.",
+          "options": [
+            { "id": "a", "label": "Input delay & frame drops in smoke", "detail": "Every millisecond of frame-time stability counts", "weights": [0.98, 0.35, 0.88, 0.60] },
+            { "id": "b", "label": "Spotting enemies in dark corners", "detail": "Need crisp outlines without blinding bloom/shadows", "weights": [0.76, 0.82, 0.72, 0.55] },
+            { "id": "c", "label": "Phone overheating & screen dimming", "detail": "Keep thermals cool so brightness never drops mid-match", "weights": [0.70, 0.30, 0.98, 0.94] },
+            { "id": "d", "label": "Jagged edges & muddy textures", "detail": "Clean anti-aliased visuals while maintaining 60 FPS", "weights": [0.55, 0.96, 0.45, 0.40] }
+          ]
+        },
+        {
+          "id": "codm_p_q4",
+          "prompt": "How do you prioritize frames vs. battery & eye comfort?",
+          "contextHint": "Finalizes FPS cap, FOV width, and visual post-processing.",
+          "options": [
+            { "id": "a", "label": "Competitive 120 FPS Lock", "detail": "Lowest graphics, Ultra FPS, zero post-processing", "weights": [0.98, 0.35, 0.84, 0.45] },
+            { "id": "b", "label": "Balanced 90/Max Esports Clarity", "detail": "Medium graphics + Max/Ultra FPS + crisp visibility", "weights": [0.82, 0.68, 0.76, 0.64] },
+            { "id": "c", "label": "Cool-Run 60 FPS Endurance", "detail": "Low graphics + High/Max FPS for cool thermals all day", "weights": [0.68, 0.35, 0.96, 0.96] },
+            { "id": "d", "label": "High-Fidelity 60 FPS Creator", "detail": "High/Very High graphics with clean 60 FPS stability", "weights": [0.52, 0.96, 0.40, 0.35] }
+          ]
+        }
+      ],
+      "presets": [
+        {
+          "id": "codm_p_ultra120",
+          "name": "Esports 120 FPS Zero-Latency",
+          "roleTag": "MAX FRAME RATE",
+          "summary": "Pure competitive config stripping shadows, bloom, and ragdoll physics to hold a rock-solid 120 FPS.",
+          "weights": [0.98, 0.38, 0.82, 0.48],
+          "whyThisWorks": "Low Graphics unlocks the Ultra (120 FPS) frame cap on supported devices while removing dense foliage and heavy shadow contrast—making enemy player models pop instantly while halving touch-to-photon input lag.",
+          "proTip": "Run 'Shader Preload' in Audio & Graphics after every seasonal patch before queuing Ranked to eliminate first-match micro-stutters.",
+          "shareCodeLabel": "CODM Graphics & Perf Profile",
+          "shareCode": "CODM-PERF-LOW-ULTRA120-FOV75-SHADERON",
+          "settings": [
+            { "category": "Graphics", "label": "Graphic Quality", "value": "Low" },
+            { "category": "Frame Rate", "label": "FPS Cap", "value": "Ultra (120 FPS)" },
+            { "category": "Post-FX", "label": "Shadows / Bloom / Ragdoll", "value": "All OFF" },
+            { "category": "Camera", "label": "FOV & Weapon FOV", "value": "75 FOV • Sync ADS FOV ON" },
+            { "category": "Audio", "label": "Footstep Mix", "value": "SFX 100% • Music 0% • Ambient 15%" },
+            { "category": "Maintenance", "label": "Shader Preload", "value": "Run After Every Update" }
+          ]
+        },
+        {
+          "id": "codm_p_balanced_esports",
+          "name": "Tactical Clarity 90/Max FPS",
+          "roleTag": "BALANCED COMPETITIVE",
+          "summary": "Crisp Medium textures with Anti-Aliasing and Max FPS for sharp enemy silhouettes without thermal throttling.",
+          "weights": [0.80, 0.72, 0.76, 0.64],
+          "whyThisWorks": "Medium Graphics preserves crisp distant target edges and clear red shoulder lights while keeping GPU load roughly 35% below High, letting mid-to-upper phones hold steady frame pacing for hour-long sessions.",
+          "proTip": "Use 'Dynamic' color style to boost contrast between enemy skins and gray concrete cover without taxing the GPU.",
+          "shareCodeLabel": "CODM Graphics & Perf Profile",
+          "shareCode": "CODM-PERF-MED-MAX90-DYNAMIC-AAON",
+          "settings": [
+            { "category": "Graphics", "label": "Graphic Quality", "value": "Medium" },
+            { "category": "Frame Rate", "label": "FPS Cap", "value": "Max (60–90 FPS)" },
+            { "category": "Post-FX", "label": "Anti-Aliasing / Shadows", "value": "AA ON • Real-Time Shadows OFF" },
+            { "category": "Color", "label": "Graphic Style", "value": "Dynamic (High Enemy Contrast)" },
+            { "category": "Camera", "label": "FOV", "value": "70–75 FOV" },
+            { "category": "Audio", "label": "Spatial Mix", "value": "SFX 100% • Voice 85% • Music 0%" }
+          ]
+        },
+        {
+          "id": "codm_p_thermal_endurance",
+          "name": "Cool-Run Marathon Stability",
+          "roleTag": "THERMAL & BATTERY",
+          "summary": "Zero-dimming, zero-stutter stability preset crafted for older devices or 2+ hour Ranked grinds.",
+          "weights": [0.70, 0.32, 0.97, 0.96],
+          "whyThisWorks": "Locking High/Max FPS on Low Graphics with Depth of Field and Anti-Aliasing disabled keeps SoC temperatures below the 41°C thermal-throttle threshold, preventing sudden mid-match screen dimming and frame drops.",
+          "proTip": "Remove thick rubber cases during marathon sessions and drop display brightness to 70% to cut battery heat by up to 25%.",
+          "shareCodeLabel": "CODM Graphics & Perf Profile",
+          "shareCode": "CODM-PERF-LOW-HIGH60-COOLRUN-NODIM",
+          "settings": [
+            { "category": "Graphics", "label": "Graphic Quality", "value": "Low" },
+            { "category": "Frame Rate", "label": "FPS Cap", "value": "High / Max (Stable 60 FPS)" },
+            { "category": "Post-FX", "label": "All Optional FX", "value": "OFF (No AA, No Bloom, No Water FX)" },
+            { "category": "Storage", "label": "HD Resource Pack", "value": "Keep Uninstalled for Lean RAM" },
+            { "category": "Camera", "label": "FOV", "value": "68–72 FOV (Lower Render Load)" },
+            { "category": "Audio", "label": "Footstep Mix", "value": "SFX 100% • Music 0%" }
+          ]
+        },
+        {
+          "id": "codm_p_creator_fidelity",
+          "name": "High-Fidelity Creator 60 FPS",
+          "roleTag": "VISUAL SHOWCASE",
+          "summary": "Sharp textures, Anti-Aliasing, and clean lighting optimized for crisp gameplay capture at locked 60 FPS.",
+          "weights": [0.54, 0.96, 0.44, 0.38],
+          "whyThisWorks": "Pairing High Graphics with Max (60 FPS) instead of pushing Very High + Ultra keeps frame-times smooth for screen recording while delivering clean gun camo reflections and sharp edges.",
+          "proTip": "Disable Depth of Field even on Creator builds — blurred peripheral backgrounds hurt both gameplay awareness and video compression quality.",
+          "shareCodeLabel": "CODM Graphics & Perf Profile",
+          "shareCode": "CODM-PERF-HIGH-MAX60-REALISTIC-CREATOR",
+          "settings": [
+            { "category": "Graphics", "label": "Graphic Quality", "value": "High" },
+            { "category": "Frame Rate", "label": "FPS Cap", "value": "Max (60 FPS)" },
+            { "category": "Post-FX", "label": "Anti-Aliasing / Bloom", "value": "AA ON • Depth of Field OFF" },
+            { "category": "Color", "label": "Graphic Style", "value": "Realistic" },
+            { "category": "Camera", "label": "FOV", "value": "78 FOV (Cinematic Width)" },
+            { "category": "Audio", "label": "Capture Mix", "value": "SFX 100% • Team Voice 80% • Music 15%" }
+          ]
+        }
+      ]
+    }
+  ]
+}
